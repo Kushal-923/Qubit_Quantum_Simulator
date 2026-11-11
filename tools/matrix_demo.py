@@ -13,6 +13,13 @@ Qubit order, as in simulator.py and Qiskit: qubit 0 is the RIGHTMOST bit of a ba
 so |q1 q0> = |10> is index 2.
 """
 import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SIM_DIR = os.path.normpath(os.path.join(HERE, "..", "simulator", "python"))
+if SIM_DIR not in sys.path:
+    sys.path.insert(0, SIM_DIR)
 
 import numpy as np
 

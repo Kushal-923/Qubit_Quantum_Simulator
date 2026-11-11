@@ -21,6 +21,11 @@ import random
 import sys
 import tempfile
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+SIM_DIR = os.path.normpath(os.path.join(HERE, "..", "simulator", "python"))
+if SIM_DIR not in sys.path:
+    sys.path.insert(0, SIM_DIR)
+
 import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector
@@ -96,10 +101,9 @@ def main():
     args = p.parse_args()
     simulator.use_backend(args.device)
     print(f"device: {simulator.DEVICE}")
-    here = os.path.dirname(os.path.abspath(__file__))
     worst = {"double": 0.0, "single": 0.0}
     checked = 0
-    for path in sorted(glob.glob(os.path.join(here, "tests", "*.cpp"))):
+    for path in sorted(glob.glob(os.path.join(SIM_DIR, "tests", "*.cpp"))):
         name = os.path.basename(path)
         if name.startswith(("bad_", "big_")):
             continue

@@ -118,7 +118,7 @@ else:
     expect("Routed Bell measured with measure_all: physical order", 0, '"1100": 0.5', f"{T}/routed_bell_physical.cpp")
     expect("Every gate once", 0, '"norm_error"', f"{T}/every_gate.cpp")
     expect("Variational circuit", 0, '"norm_error"', f"{T}/variational_ansatz.cpp")
-    expect("Layer 2 example", 0, ['"00": 0.5', '"11": 0.5'], "cpp/example_layer2.cpp")
+    expect("Layer 2 example", 0, ['"00": 0.5', '"11": 0.5'], "../cpp/example_layer2.cpp")
     expect("Statevector printed for small circuits", 0,
            '"statevector": [[0.707106781187, 0], [0, 0], [0, 0], [0.707106781187, 0]]', f"{T}/bell.cpp")
 

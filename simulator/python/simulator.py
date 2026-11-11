@@ -591,7 +591,7 @@ def parse_circuit_text(data, path="circuit"):
 
 # ============================================================== C++ input
 CPP_EXTENSIONS = (".cpp", ".cc", ".cxx", ".c++")
-CPP_HEADER_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cpp")   # where layer3.hpp is
+CPP_HEADER_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cpp"))   # where layer3.hpp is
 CPP_COMPILE_SECONDS, CPP_RUN_SECONDS = 120, 60
 
 

@@ -23,6 +23,7 @@ import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+SIM_PY = os.path.normpath(os.path.join(HERE, "..", "simulator", "python", "simulator.py"))
 
 # Runs the simulator in this process and reports the process's own peak memory afterwards
 # (the compiler and the C++ program are separate processes, so they are not counted).
@@ -72,7 +73,7 @@ def run_one(name, n, body, want, device, tmp):
         f.write(f'#include "layer3.hpp"\n// {name}, {n} qubits\nint main() {{\n'
                 f"    const int n = {n};\n    layer3::Circuit qc(n);\n{body}}}\n")
     start = time.perf_counter()
-    r = subprocess.run([sys.executable, "-c", WRAPPER, os.path.join(HERE, "simulator.py"), path,
+    r = subprocess.run([sys.executable, "-c", WRAPPER, SIM_PY, path,
                         "--shots", "1024", "--seed", "7", "--device", device],
                        capture_output=True, text=True)
     seconds = time.perf_counter() - start
