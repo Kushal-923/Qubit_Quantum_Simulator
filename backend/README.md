@@ -11,15 +11,15 @@ pip install numpy                                   # once; g++ is needed too
 python3 app.py                                      # or ../run.sh
 ```
 
-Layers 1 and 2 come from the package's own `../layer1` and `../layer2` folders.
+Layers 1 and 2 come from `layer1/cpp_dsl` and `layer2/reference`.
 
 It opens `http://localhost:8000`. On the Jetson, add `--host 0.0.0.0` so laptops on the same
 Wi-Fi can open `http://<the Jetson's IP address>:8000` (`hostname -I` shows the IP).
 
 | Option | What it does |
 | --- | --- |
-| `--layer1 DIR` | Use another copy of Layer 1 (default `../layer1`). `./quokka` is built with its Makefile if it is missing |
-| `--layer2 DIR` | Use another copy of Layer 2 (default `../layer2`: `opti.cpp`, `mapping.cpp`, `quokka_ir.hpp/.cpp`); built at start-up |
+| `--layer1 DIR` | Use another copy of Layer 1 (default `layer1/cpp_dsl`). `./quokka` is built with its Makefile if it is missing |
+| `--layer2 DIR` | Use another copy of Layer 2 (default `layer2/reference`: `opti.cpp`, `mapping.cpp`); built at start-up with `ir/quokka_ir.*` |
 | `--layer3-only` | Skip Layers 1 and 2, for trying the page without them. The page says so |
 | `--host 0.0.0.0` | Let other machines on the network connect (default: this machine only) |
 | `--port 8000` | The port number |
@@ -117,16 +117,16 @@ python3 run_json.py examples/rotations_star.json --out reply.json   # the full r
 | `static/index.html` | The page layout |
 | `static/logo.png`, `static/favicon.png` | The logo |
 | `static/style.css` | The dark lab theme (all colours at the top) |
-| `static/app.js` | The drag-and-drop composer, the gate editor, Run and every result view |
-| `static/data.js` | Gate explanations, the tutorial, and the algorithms (used by the tests) |
-| `test_layer4.py`, `test_ui.py` | The checks (below): server and pipeline; the page in a real browser |
+| `frontend/app.js` | The drag-and-drop composer, the gate editor, Run and every result view |
+| `frontend/data.js` | Gate explanations, the tutorial, and the algorithms (used by the tests) |
+| `tests/backend/test_layer4.py`, `test_ui.py` | The checks (below): server and pipeline; the page in a real browser |
 
 ## Tests
 
 ```
-python3 test_layer4.py                    # 72 checks: also every algorithm through Layers 1-2-3 on all 3 chips
-python3 test_layer4.py --layer3-only      # 35 checks, Layer 3 only
-python3 test_ui.py                        # 34 checks in a real browser (needs Playwright)
+python3 tests/backend/test_layer4.py                    # 72 checks: also every algorithm through Layers 1-2-3 on all 3 chips
+python3 tests/backend/test_layer4.py --layer3-only      # 35 checks, Layer 3 only
+python3 tests/backend/test_ui.py                        # 34 checks in a real browser (needs Playwright)
 ```
 
 `test_ui.py` loads 3 circuits (Bell; GHZ on the line chip; RY, U3, CRZ, CCX on the star chip) and

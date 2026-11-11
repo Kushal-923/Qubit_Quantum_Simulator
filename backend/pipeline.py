@@ -6,7 +6,7 @@ The page sends the circuit as JSON (see CIRCUIT JSON below). For every Run:
            decomposes it into basis gates and prints the result as OpenQASM 2.0 (--qasm).
   bridge   the OpenQASM becomes Layer 2's .qc format (one line per gate).
   Layer 2  ./opti removes gates that cancel; ./mapping routes the circuit for the chosen chip.
-  Layer 3  the mapped .qc is handed over the way this package does it (handoff/VERSION):
+  Layer 3  the mapped .qc is handed over the way this package does it (tests/handoff/VERSION):
            txt = read directly; cpp = converted by qc_to_cpp, then compiled.
   back     Layer 2's .qc has no classical-bit field, so after routing the answer bits come back in
            the chip's qubit order. The k-th MEASURE in the mapped file is the k-th MEASURE of the
@@ -229,8 +229,14 @@ class Pipeline:
         return exe
 
     def _build_layer2(self, handoff_dir):
-        need = ["opti.cpp", "mapping.cpp", "quokka_ir.cpp", "quokka_ir.hpp"]
-        missing = [f for f in need if not os.path.isfile(os.path.join(self.layer2, f))]
+        repo_root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+        ir_dir = os.path.join(repo_root, "ir") if os.path.isdir(os.path.join(repo_root, "ir")) else self.layer2
+        need_l2 = ["opti.cpp", "mapping.cpp"]
+        missing_l2 = [f for f in need_l2 if not os.path.isfile(os.path.join(self.layer2, f))]
+        need_ir = ["quokka_ir.cpp", "quokka_ir.hpp"]
+        ir_cpp = os.path.join(ir_dir, "quokka_ir.cpp") if os.path.isfile(os.path.join(ir_dir, "quokka_ir.cpp")) else os.path.join(self.layer2, "quokka_ir.cpp")
+        ir_hpp = os.path.join(ir_dir, "quokka_ir.hpp") if os.path.isfile(os.path.join(ir_dir, "quokka_ir.hpp")) else os.path.join(self.layer2, "quokka_ir.hpp")
+        missing = missing_l2 + [f for f in need_ir if not os.path.isfile(os.path.join(ir_dir, f)) and not os.path.isfile(os.path.join(self.layer2, f))]
         if missing:
             raise SystemExit(f"--layer2 {self.layer2}: missing {', '.join(missing)}")
         cxx = os.environ.get("CXX") or shutil.which("g++") or shutil.which("clang++")
@@ -241,8 +247,8 @@ class Pipeline:
             progs["qc_to_cpp"] = os.path.join(handoff_dir, "qc_to_cpp.cpp")
         for name, src in progs.items():
             out = os.path.join(self.build_dir, name)
-            cmd = [cxx, "-std=c++17", "-O2", "-I", self.layer2] + (["-I", handoff_dir] if handoff_dir else []) + \
-                  [src, os.path.join(self.layer2, "quokka_ir.cpp"), "-o", out]
+            cmd = [cxx, "-std=c++17", "-O2", "-I", self.layer2, "-I", ir_dir] + (["-I", handoff_dir] if handoff_dir else []) + \
+                  [src, ir_cpp, "-o", out]
             r = subprocess.run(cmd, capture_output=True, text=True)
             if r.returncode:
                 raise SystemExit(f"building Layer 2's {name} failed:\n{r.stderr[-1200:]}")

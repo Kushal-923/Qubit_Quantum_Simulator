@@ -13,8 +13,8 @@ and compares Layer 3's probabilities with Qiskit's for the very same mapped.qc. 
 file with its own small reader here, so neither Layer 3 nor the hand-off is involved in the
 answer it is compared with. It also times step 2 + 3 (the hand-off plus Layer 3) per run.
 
-    python3 check_handoff.py                        # uses the bundled ../layer2
-    python3 check_handoff.py --layer2 ~/layer2      # or another folder with opti.cpp, mapping.cpp, quokka_ir.*
+    python3 check_handoff.py                        # uses default layer2/reference and ir/
+    python3 check_handoff.py --layer2 ~/layer2      # or another folder with opti.cpp, mapping.cpp
 
 Needs g++, NumPy and Qiskit (pip install qiskit). Exit code 0 when every run matches.
 """
@@ -31,8 +31,8 @@ import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-LAYER3 = os.path.join(ROOT, "layer3")
+ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
+LAYER3 = os.path.join(ROOT, "simulator", "python")
 SIM = os.path.join(LAYER3, "simulator.py")
 with open(os.path.join(HERE, "VERSION")) as f:
     VERSION = f.read().split()[0]                     # "txt" or "cpp"
@@ -47,18 +47,23 @@ def sh(cmd, cwd=None):
     return r.stdout
 
 
-def build(layer2, out):
+def build(layer2, out, ir_dir=None):
     """Compile Layer 2's opti and mapping (and, for the .cpp version, qc_to_cpp) from source."""
-    need = ["opti.cpp", "mapping.cpp", "quokka_ir.cpp", "quokka_ir.hpp"]
-    missing = [f for f in need if not os.path.isfile(os.path.join(layer2, f))]
+    if ir_dir is None:
+        ir_dir = os.path.join(ROOT, "ir") if os.path.isdir(os.path.join(ROOT, "ir")) else layer2
+    need_l2 = ["opti.cpp", "mapping.cpp"]
+    missing_l2 = [f for f in need_l2 if not os.path.isfile(os.path.join(layer2, f))]
+    need_ir = ["quokka_ir.cpp", "quokka_ir.hpp"]
+    ir_cpp = os.path.join(ir_dir, "quokka_ir.cpp") if os.path.isfile(os.path.join(ir_dir, "quokka_ir.cpp")) else os.path.join(layer2, "quokka_ir.cpp")
+    ir_hpp = os.path.join(ir_dir, "quokka_ir.hpp") if os.path.isfile(os.path.join(ir_dir, "quokka_ir.hpp")) else os.path.join(layer2, "quokka_ir.hpp")
+    missing = missing_l2 + [f for f in need_ir if not os.path.isfile(os.path.join(ir_dir, f)) and not os.path.isfile(os.path.join(layer2, f))]
     if missing:
         sys.exit(f"--layer2 {layer2}: missing {', '.join(missing)}")
-    ir = os.path.join(layer2, "quokka_ir.cpp")
     progs = {"opti": os.path.join(layer2, "opti.cpp"), "mapping": os.path.join(layer2, "mapping.cpp")}
     if VERSION == "cpp":
         progs["qc_to_cpp"] = os.path.join(HERE, "qc_to_cpp.cpp")
     for name, src in progs.items():
-        sh([CXX, "-std=c++17", "-O2", "-I", layer2, "-I", HERE, src, ir, "-o", os.path.join(out, name)])
+        sh([CXX, "-std=c++17", "-O2", "-I", layer2, "-I", ir_dir, "-I", HERE, src, ir_cpp, "-o", os.path.join(out, name)])
     return {k: os.path.join(out, k) for k in progs}
 
 
@@ -132,7 +137,8 @@ def handoff_and_layer3(tools, mapped, edges, work):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--layer2", default=os.path.join(HERE, "..", "layer2"), help="folder with Layer 2's opti.cpp, mapping.cpp, quokka_ir.hpp/.cpp")
+    ap.add_argument("--layer2", default=os.path.join(ROOT, "layer2", "reference"), help="folder with Layer 2's opti.cpp, mapping.cpp")
+    ap.add_argument("--ir", default=os.path.join(ROOT, "ir"), help="folder with quokka_ir.hpp, quokka_ir.cpp")
     a = ap.parse_args()
     if not CXX:
         sys.exit("needs a C++ compiler (g++ or clang++)")
@@ -145,7 +151,7 @@ def main():
     print(f"{'circuit':<22}{'chip':<8}{'gates':>6}{'opti':>6}{'mapped':>8}{'hand-off + L3':>15}{'max diff':>11}  result")
     bad, times, rows = 0, [], 0
     with tempfile.TemporaryDirectory(prefix="handoff_") as work:
-        tools = build(os.path.abspath(a.layer2), work)
+        tools = build(os.path.abspath(a.layer2), work, os.path.abspath(a.ir))
         for src in samples:
             n = read_qc(src)[0]
             name = os.path.splitext(os.path.basename(src))[0]

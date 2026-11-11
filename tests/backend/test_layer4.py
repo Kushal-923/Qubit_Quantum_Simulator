@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """test_layer4.py - checks for Qubit Project (Layer 4). Run with:
 
-    python3 test_layer4.py                    the whole pipeline, with the bundled ../layer1 and ../layer2
+    python3 test_layer4.py                    the whole pipeline, with layer1/cpp_dsl and layer2/reference
     python3 test_layer4.py --layer3-only      Layer 3 only (no g++ needed for Layers 1 and 2)
 
 1. Every ready-made algorithm in static/data.js is sent as the circuit JSON the page sends, and its
@@ -23,7 +23,10 @@ import threading
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+REPO_ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
+BACKEND_DIR = os.path.join(REPO_ROOT, "backend")
+FRONTEND_DIR = os.path.join(REPO_ROOT, "frontend")
+sys.path.insert(0, BACKEND_DIR)
 import app  # noqa: E402
 import pipeline  # noqa: E402
 
@@ -88,7 +91,7 @@ else:
               "';globalThis.A=ALGORITHMS;globalThis.J=JSON_NAME;');"
               "console.log(JSON.stringify(A.map(a=>({id:a.id,n:a.n,gates:a.gates(a.n).map((g,i)=>"
               "Object.assign({gate:J[g.name],qubits:g.qubits,step:i},g.angles.length?{params:g.angles}:{}))}))));")
-    out = subprocess.run([node, "-e", script, os.path.join(HERE, "static", "data.js")], capture_output=True, text=True)
+    out = subprocess.run([node, "-e", script, os.path.join(FRONTEND_DIR, "data.js")], capture_output=True, text=True)
     algorithms = json.loads(out.stdout)
     report(len(algorithms) == len(EXPECTED), f"{len(algorithms)} algorithms in data.js, all with an expected answer")
 

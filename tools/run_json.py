@@ -3,9 +3,9 @@
 
 It does exactly what the Run button does, without the browser:
 
-    python3 run_json.py examples/bell.json                      prints the results
-    python3 run_json.py examples/bell.json --out results.json   also saves the full reply
-    python3 run_json.py examples/bell.json --layer3-only        skip Layers 1 and 2
+    python3 run_json.py backend/examples/bell.json                      prints the results
+    python3 run_json.py backend/examples/bell.json --out results.json   also saves the full reply
+    python3 run_json.py backend/examples/bell.json --layer3-only        skip Layers 1 and 2
 
 The saved reply is the same JSON the page receives (counts, probabilities, what each layer did,
 Bloch vectors, the state), so it can be checked or shown without starting the web server.
@@ -16,7 +16,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+BACKEND_DIR = os.path.normpath(os.path.join(HERE, "..", "backend"))
+sys.path.insert(0, BACKEND_DIR)
 import app  # noqa: E402
 import pipeline  # noqa: E402
 
@@ -25,8 +26,8 @@ def main():
     p = argparse.ArgumentParser(description="Run a circuit JSON through the Qubit Project pipeline")
     p.add_argument("circuit", help="the circuit JSON file (the format is in README.md)")
     p.add_argument("--out", help="save the full reply here (the JSON the page receives)")
-    p.add_argument("--layer1", default=app.LAYER1_DIR, help="Layer 1's folder; default ../layer1")
-    p.add_argument("--layer2", default=app.LAYER2_DIR, help="Layer 2's folder; default ../layer2")
+    p.add_argument("--layer1", default=app.LAYER1_DIR, help="Layer 1's folder; default layer1/cpp_dsl")
+    p.add_argument("--layer2", default=app.LAYER2_DIR, help="Layer 2's folder; default layer2/reference")
     p.add_argument("--layer3-only", action="store_true", help="skip Layers 1 and 2")
     p.add_argument("--device", default="cpu", choices=("auto", "cpu", "gpu"))
     a = p.parse_args()

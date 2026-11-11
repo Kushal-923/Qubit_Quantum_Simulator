@@ -3,7 +3,7 @@
 Layer 2 writes `mapped.qc`; Layer 3 reads it as it is.
 
 ```
-python3 layer3/simulator.py mapped.qc --edges chip.edges --seed 7 --out results.json
+python3 simulator/python/simulator.py mapped.qc --edges chip.edges --seed 7 --out results.json
 ```
 
 | Option | What it does |
@@ -62,8 +62,7 @@ circuit already goes through, in under 1 ms. Nothing is compiled or run, so it i
 ## Checking the hand-off with Layer 2's own code
 
 ```
-cd handoff
-python3 check_handoff.py --layer2 /path/to/layer2    # the folder with opti.cpp, mapping.cpp, quokka_ir.*
+python3 tests/handoff/check_handoff.py --layer2 layer2/reference --ir ir
 ```
 
 It builds `opti` and `mapping` from Layer 2's source, runs the 7 circuits in `samples/` through them

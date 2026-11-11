@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """check_shared.py - the 3 shared test circuits (Bell, GHZ, 3-qubit QFT) through every layer.
 
-    python3 check_shared.py            (needs g++ and NumPy; uses the bundled layer1/ and layer2/)
+    python3 check_shared.py            (needs g++ and NumPy; uses layer1/cpp_dsl and layer2/reference)
 
 Each circuit is here in every layer's input format:
 
@@ -27,9 +27,9 @@ import tempfile
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(ROOT, "layer3"))
-sys.path.insert(0, os.path.join(ROOT, "layer4"))
+ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "simulator", "python"))
+sys.path.insert(0, os.path.join(ROOT, "backend"))
 import simulator  # noqa: E402
 import pipeline  # noqa: E402
 
@@ -63,8 +63,9 @@ def wired(qc_text, edges_text):
 
 
 def main():
-    pipe = pipeline.Pipeline(simulator, os.path.join(ROOT, "layer1"), os.path.join(ROOT, "layer2"),
-                             os.path.join(ROOT, "handoff"))
+    pipe = pipeline.Pipeline(simulator, os.path.join(ROOT, "layer1", "cpp_dsl"),
+                             os.path.join(ROOT, "layer2", "reference"),
+                             os.path.join(ROOT, "tests", "handoff"))
     simulator.use_backend("cpu")
     for name in NAMES:
         exp = EXPECTED[name]

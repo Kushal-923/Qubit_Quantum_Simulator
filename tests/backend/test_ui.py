@@ -2,7 +2,7 @@
 """test_ui.py - browser checks for Qubit Project (Layer 4), in a real (headless) Chromium.
 
     pip install playwright && python3 -m playwright install chromium     # once
-    python3 test_ui.py                   the whole pipeline (bundled ../layer1 and ../layer2)
+    python3 test_ui.py                   the whole pipeline (layer1/cpp_dsl and layer2/reference)
     python3 test_ui.py --layer3-only     Layer 3 only
 
 What it checks (the Layer 4 checkpoint list):
@@ -29,7 +29,9 @@ from http.server import ThreadingHTTPServer
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+REPO_ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
+BACKEND_DIR = os.path.join(REPO_ROOT, "backend")
+sys.path.insert(0, BACKEND_DIR)
 import app  # noqa: E402
 import pipeline  # noqa: E402
 

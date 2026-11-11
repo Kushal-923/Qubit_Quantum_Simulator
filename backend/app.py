@@ -3,7 +3,7 @@
 
 Start it, then open the address it prints in a browser:
 
-    python3 app.py                       the whole pipeline, with the bundled ../layer1 and ../layer2
+    python3 app.py                       the whole pipeline, with default layer1/cpp_dsl and layer2/reference
     python3 app.py --layer1 DIR --layer2 DIR   use other copies of Layers 1 and 2
     python3 app.py --layer3-only         skip Layers 1 and 2 (for trying the page without g++)
     add --host 0.0.0.0 so other laptops on the same Wi-Fi can open http://<this machine's IP>:8000
@@ -32,16 +32,17 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LAYER3 = os.path.normpath(os.path.join(HERE, "..", "layer3"))
-HANDOFF = os.path.normpath(os.path.join(HERE, "..", "handoff"))
-LAYER1_DIR = os.path.normpath(os.path.join(HERE, "..", "layer1"))   # bundled Layer 1 (used by default)
-LAYER2_DIR = os.path.normpath(os.path.join(HERE, "..", "layer2"))   # bundled Layer 2 (used by default)
+REPO_ROOT = os.path.normpath(os.path.join(HERE, ".."))
+LAYER3 = os.path.normpath(os.path.join(REPO_ROOT, "simulator", "python"))
+HANDOFF = os.path.normpath(os.path.join(REPO_ROOT, "tests", "handoff"))
+LAYER1_DIR = os.path.normpath(os.path.join(REPO_ROOT, "layer1", "cpp_dsl"))   # canonical Layer 1B (used by default)
+LAYER2_DIR = os.path.normpath(os.path.join(REPO_ROOT, "layer2", "reference")) # canonical reference Layer 2 (used by default)
 sys.path.insert(0, LAYER3)
 import simulator  # noqa: E402  (Layer 3)
 import pipeline  # noqa: E402
 from pipeline import BadRequest, StageError  # noqa: E402
 
-STATIC = os.path.join(HERE, "static")
+STATIC = os.path.normpath(os.path.join(REPO_ROOT, "frontend"))
 STATE_LIMIT = 10      # the state vector and the step-by-step playback are sent up to this many qubits
 BLOCH_LIMIT = 16      # Bloch spheres are worked out up to this many qubits
 RUN_LOCK = threading.Lock()   # one run at a time: the simulator uses module-level settings
@@ -194,9 +195,9 @@ def main():
                    help="where Layer 3 simulates: auto uses the GPU when CuPy works")
     p.add_argument("--no-browser", action="store_true", help="don't open a browser tab")
     p.add_argument("--layer1", metavar="DIR", default=LAYER1_DIR,
-                   help="Layer 1's folder (quokka_validator, with ./quokka or its Makefile); default ../layer1")
+                   help="Layer 1's folder (quokka_validator, with ./quokka or its Makefile); default layer1/cpp_dsl")
     p.add_argument("--layer2", metavar="DIR", default=LAYER2_DIR,
-                   help="Layer 2's folder (opti.cpp, mapping.cpp, quokka_ir.hpp/.cpp); default ../layer2")
+                   help="Layer 2's folder (opti.cpp, mapping.cpp); default layer2/reference")
     p.add_argument("--layer3-only", action="store_true", help="skip Layers 1 and 2: the page talks to Layer 3 directly")
     args = p.parse_args()
     if args.layer3_only:

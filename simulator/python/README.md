@@ -120,8 +120,8 @@ python3 simulator.py mapped.qc --edges chip.edges --seed 7 --out results.json
 - **The wiring check:** with `--edges`, a 2-qubit gate on qubits the chip does not connect is refused
   with `NOT_CONNECTED`. A chip bigger than the circuit is fine. Without `--edges` every pair counts as connected.
 - `.txt` files in the same format are accepted too.
-- `../handoff/check_handoff.py --layer2 <folder>` builds Layer 2's own `opti` and `mapping` and runs
-  every sample through them and Layer 3, comparing with Qiskit (see `../HANDOFF.md`).
+- `python3 tests/handoff/check_handoff.py --layer2 <folder>` builds Layer 2's own `opti` and `mapping` and runs
+  every sample through them and Layer 3, comparing with Qiskit (see `docs/HANDOFF.md`).
 
 ## Conventions
 
