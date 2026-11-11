@@ -6,17 +6,22 @@
 #   make clean
 CXX      ?= g++
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -Wpedantic
-CPPFLAGS += -I. -Isrc
+IR_DIR   ?= ../../ir
+CPPFLAGS += -I. -Isrc -I$(IR_DIR)
 B        ?= build
 
-SRC := quokka_ir.cpp src/errors.cpp src/frontend.cpp src/topology.cpp src/target.cpp \
+SRC := src/errors.cpp src/frontend.cpp src/topology.cpp src/target.cpp \
        src/opti.cpp src/mapping.cpp src/routing.cpp src/qmath.cpp src/translate.cpp \
        src/scheduler.cpp src/metrics.cpp src/backend.cpp src/check3.cpp src/compiler.cpp
-HDR := quokka_ir.hpp src/layer2.hpp
-OBJ := $(patsubst %.cpp,$(B)/obj/%.o,$(SRC))
+HDR := $(IR_DIR)/quokka_ir.hpp src/layer2.hpp
+OBJ := $(B)/obj/quokka_ir.o $(patsubst %.cpp,$(B)/obj/%.o,$(SRC))
 LIB := $(B)/libqmu_layer2.a
 
 all: $(B)/qmu_compile $(B)/opti $(B)/mapping $(B)/routing $(B)/qmu_bench
+
+$(B)/obj/quokka_ir.o: $(IR_DIR)/quokka_ir.cpp $(HDR)
+	@mkdir -p $(dir $@)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
 
 $(B)/obj/%.o: %.cpp $(HDR)
 	@mkdir -p $(dir $@)

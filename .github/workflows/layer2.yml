@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: qubit_2/qmu_layer2
+        working-directory: layer2/qmu
     steps:
       - uses: actions/checkout@v4
       - name: Build and run every test
