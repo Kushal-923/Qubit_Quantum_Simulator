@@ -1,0 +1,13 @@
+qubits 3
+RY 0 1.230959417340775  # line 8
+X 0                     # line 9
+CRY 0 1 1.5707963267948966  # line 10
+X 0                     # line 11
+X 0                     # line 12
+X 1                     # line 13
+CCX 0 1 2               # line 14
+X 0                     # line 15
+X 1                     # line 16
+MEASURE 0 0             # line 17
+MEASURE 1 1             # line 17
+MEASURE 2 2             # line 17

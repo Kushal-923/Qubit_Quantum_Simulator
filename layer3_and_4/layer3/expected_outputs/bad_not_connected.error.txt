@@ -1,0 +1,2 @@
+exit code 1
+error [CPP_RUN]: the program stopped with an error: layer3: line 9: cx uses qubits 0 and 2, which are not connected on this chip; route the circuit first

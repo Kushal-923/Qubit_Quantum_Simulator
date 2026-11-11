@@ -1,0 +1,5 @@
+# qmu-line-4: the 1.py chip  P0 - P1 - P2 - P3
+nodes 4
+0 1
+1 2
+2 3

@@ -1,0 +1,21 @@
+{
+  "backend": "layer3-sim-py",
+  "version": "0.3.0",
+  "circuit": "tests/deutsch_jozsa.cpp",
+  "qubits": 4,
+  "clbits": 3,
+  "operations": 14,
+  "shots": 1024,
+  "seed": 7,
+  "mode": "final-state",
+  "device": "cpu",
+  "precision": "double",
+  "implicit_measure_all": false,
+  "bit_order": "rightmost character is classical bit 0",
+  "counts": {"111": 1024},
+  "probabilities": {"111": 1},
+  "statevector": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0.707106781187, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [-0.707106781187, 0]],
+  "norm_error": 1.11e-15,
+  "cpu_ms": 0.699,
+  "wall_ms": 0.700
+}

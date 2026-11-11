@@ -1,0 +1,849 @@
+circuit,target,stage,ops,gates,one_qubit,two_qubit,swaps,cx_cost,depth,median_ms
+asap_alap_demo_decomposed.cpp,ideal,input,9,5,2,3,0,3,5,0.07449
+asap_alap_demo_decomposed.cpp,ideal,optimisation,9,5,2,3,0,3,5,0.00233
+asap_alap_demo_decomposed.cpp,ideal,mapping,9,5,2,3,0,3,5,0.00036
+asap_alap_demo_decomposed.cpp,ideal,routing,9,5,2,3,0,3,5,0.00374
+asap_alap_demo_decomposed.cpp,ideal,translation,9,5,2,3,0,3,5,0.00211
+asap_alap_demo_decomposed.cpp,ideal,scheduling,9,5,2,3,0,3,5,0.00805
+asap_alap_demo_decomposed.cpp,ideal,backend,,,,,,,,0.00467
+asap_alap_demo_decomposed.cpp,ideal,check 3,,,,,,,,0.00732
+asap_alap_demo_decomposed.cpp,qmu-line-4,input,9,5,2,3,0,3,5,0.07449
+asap_alap_demo_decomposed.cpp,qmu-line-4,optimisation,9,5,2,3,0,3,5,0.00253
+asap_alap_demo_decomposed.cpp,qmu-line-4,mapping,9,5,2,3,0,3,5,0.02763
+asap_alap_demo_decomposed.cpp,qmu-line-4,routing,9,5,2,3,0,3,5,0.00318
+asap_alap_demo_decomposed.cpp,qmu-line-4,translation,11,7,4,3,0,3,7,0.00445
+asap_alap_demo_decomposed.cpp,qmu-line-4,scheduling,11,7,4,3,0,3,7,0.01591
+asap_alap_demo_decomposed.cpp,qmu-line-4,backend,,,,,,,,0.00738
+asap_alap_demo_decomposed.cpp,qmu-line-4,check 3,,,,,,,,0.00914
+asap_alap_demo_decomposed.cpp,qmu-star-5,input,9,5,2,3,0,3,5,0.07449
+asap_alap_demo_decomposed.cpp,qmu-star-5,optimisation,9,5,2,3,0,3,5,0.00259
+asap_alap_demo_decomposed.cpp,qmu-star-5,mapping,9,5,2,3,0,3,5,0.02737
+asap_alap_demo_decomposed.cpp,qmu-star-5,routing,10,6,2,4,1,6,6,0.00400
+asap_alap_demo_decomposed.cpp,qmu-star-5,translation,14,10,4,6,0,6,10,0.00859
+asap_alap_demo_decomposed.cpp,qmu-star-5,scheduling,14,10,4,6,0,6,10,0.02771
+asap_alap_demo_decomposed.cpp,qmu-star-5,backend,,,,,,,,0.00886
+asap_alap_demo_decomposed.cpp,qmu-star-5,check 3,,,,,,,,0.01038
+asap_alap_demo_decomposed.cpp,qmu-grid-6,input,9,5,2,3,0,3,5,0.07449
+asap_alap_demo_decomposed.cpp,qmu-grid-6,optimisation,9,5,2,3,0,3,5,0.00297
+asap_alap_demo_decomposed.cpp,qmu-grid-6,mapping,9,5,2,3,0,3,5,0.02898
+asap_alap_demo_decomposed.cpp,qmu-grid-6,routing,9,5,2,3,0,3,5,0.00335
+asap_alap_demo_decomposed.cpp,qmu-grid-6,translation,11,7,4,3,0,3,7,0.00600
+asap_alap_demo_decomposed.cpp,qmu-grid-6,scheduling,11,7,4,3,0,3,7,0.02487
+asap_alap_demo_decomposed.cpp,qmu-grid-6,backend,,,,,,,,0.00773
+asap_alap_demo_decomposed.cpp,qmu-grid-6,check 3,,,,,,,,0.00910
+asap_alap_demo_decomposed.cpp,ring-6,input,9,5,2,3,0,3,5,0.07449
+asap_alap_demo_decomposed.cpp,ring-6,optimisation,9,5,2,3,0,3,5,0.00253
+asap_alap_demo_decomposed.cpp,ring-6,mapping,9,5,2,3,0,3,5,0.02476
+asap_alap_demo_decomposed.cpp,ring-6,routing,9,5,2,3,0,3,5,0.00318
+asap_alap_demo_decomposed.cpp,ring-6,translation,11,7,4,3,0,3,7,0.00462
+asap_alap_demo_decomposed.cpp,ring-6,scheduling,11,7,4,3,0,3,7,0.01738
+asap_alap_demo_decomposed.cpp,ring-6,backend,,,,,,,,0.00726
+asap_alap_demo_decomposed.cpp,ring-6,check 3,,,,,,,,0.00955
+asap_alap_demo_decomposed.cpp,tree-7,input,9,5,2,3,0,3,5,0.07449
+asap_alap_demo_decomposed.cpp,tree-7,optimisation,9,5,2,3,0,3,5,0.00265
+asap_alap_demo_decomposed.cpp,tree-7,mapping,9,5,2,3,0,3,5,0.03167
+asap_alap_demo_decomposed.cpp,tree-7,routing,9,5,2,3,0,3,5,0.00363
+asap_alap_demo_decomposed.cpp,tree-7,translation,11,7,4,3,0,3,7,0.00859
+asap_alap_demo_decomposed.cpp,tree-7,scheduling,11,7,4,3,0,3,7,0.03095
+asap_alap_demo_decomposed.cpp,tree-7,backend,,,,,,,,0.00972
+asap_alap_demo_decomposed.cpp,tree-7,check 3,,,,,,,,0.00959
+bell_decomposed.cpp,ideal,input,4,2,1,1,0,1,3,0.04027
+bell_decomposed.cpp,ideal,optimisation,4,2,1,1,0,1,3,0.00123
+bell_decomposed.cpp,ideal,mapping,4,2,1,1,0,1,3,0.00025
+bell_decomposed.cpp,ideal,routing,4,2,1,1,0,1,3,0.00186
+bell_decomposed.cpp,ideal,translation,4,2,1,1,0,1,3,0.00090
+bell_decomposed.cpp,ideal,scheduling,4,2,1,1,0,1,3,0.00390
+bell_decomposed.cpp,ideal,backend,,,,,,,,0.00190
+bell_decomposed.cpp,ideal,check 3,,,,,,,,0.00387
+bell_decomposed.cpp,qmu-line-4,input,4,2,1,1,0,1,3,0.04027
+bell_decomposed.cpp,qmu-line-4,optimisation,4,2,1,1,0,1,3,0.00159
+bell_decomposed.cpp,qmu-line-4,mapping,4,2,1,1,0,1,3,0.01304
+bell_decomposed.cpp,qmu-line-4,routing,4,2,1,1,0,1,3,0.00185
+bell_decomposed.cpp,qmu-line-4,translation,6,4,3,1,0,1,5,0.00253
+bell_decomposed.cpp,qmu-line-4,scheduling,6,4,3,1,0,1,5,0.00989
+bell_decomposed.cpp,qmu-line-4,backend,,,,,,,,0.00378
+bell_decomposed.cpp,qmu-line-4,check 3,,,,,,,,0.00552
+bell_decomposed.cpp,qmu-star-5,input,4,2,1,1,0,1,3,0.04027
+bell_decomposed.cpp,qmu-star-5,optimisation,4,2,1,1,0,1,3,0.00160
+bell_decomposed.cpp,qmu-star-5,mapping,4,2,1,1,0,1,3,0.01408
+bell_decomposed.cpp,qmu-star-5,routing,4,2,1,1,0,1,3,0.00203
+bell_decomposed.cpp,qmu-star-5,translation,6,4,3,1,0,1,5,0.00284
+bell_decomposed.cpp,qmu-star-5,scheduling,6,4,3,1,0,1,5,0.01357
+bell_decomposed.cpp,qmu-star-5,backend,,,,,,,,0.00388
+bell_decomposed.cpp,qmu-star-5,check 3,,,,,,,,0.00606
+bell_decomposed.cpp,qmu-grid-6,input,4,2,1,1,0,1,3,0.04027
+bell_decomposed.cpp,qmu-grid-6,optimisation,4,2,1,1,0,1,3,0.00153
+bell_decomposed.cpp,qmu-grid-6,mapping,4,2,1,1,0,1,3,0.01298
+bell_decomposed.cpp,qmu-grid-6,routing,4,2,1,1,0,1,3,0.00179
+bell_decomposed.cpp,qmu-grid-6,translation,6,4,3,1,0,1,5,0.00263
+bell_decomposed.cpp,qmu-grid-6,scheduling,6,4,3,1,0,1,5,0.01076
+bell_decomposed.cpp,qmu-grid-6,backend,,,,,,,,0.00457
+bell_decomposed.cpp,qmu-grid-6,check 3,,,,,,,,0.00680
+bell_decomposed.cpp,ring-6,input,4,2,1,1,0,1,3,0.04027
+bell_decomposed.cpp,ring-6,optimisation,4,2,1,1,0,1,3,0.00139
+bell_decomposed.cpp,ring-6,mapping,4,2,1,1,0,1,3,0.01234
+bell_decomposed.cpp,ring-6,routing,4,2,1,1,0,1,3,0.00176
+bell_decomposed.cpp,ring-6,translation,6,4,3,1,0,1,5,0.00246
+bell_decomposed.cpp,ring-6,scheduling,6,4,3,1,0,1,5,0.00952
+bell_decomposed.cpp,ring-6,backend,,,,,,,,0.00355
+bell_decomposed.cpp,ring-6,check 3,,,,,,,,0.00565
+bell_decomposed.cpp,tree-7,input,4,2,1,1,0,1,3,0.04027
+bell_decomposed.cpp,tree-7,optimisation,4,2,1,1,0,1,3,0.00183
+bell_decomposed.cpp,tree-7,mapping,4,2,1,1,0,1,3,0.01287
+bell_decomposed.cpp,tree-7,routing,4,2,1,1,0,1,3,0.00183
+bell_decomposed.cpp,tree-7,translation,6,4,3,1,0,1,5,0.00266
+bell_decomposed.cpp,tree-7,scheduling,6,4,3,1,0,1,5,0.00989
+bell_decomposed.cpp,tree-7,backend,,,,,,,,0.00443
+bell_decomposed.cpp,tree-7,check 3,,,,,,,,0.00579
+far_cnot_decomposed.cpp,ideal,input,4,2,1,1,0,1,3,0.03575
+far_cnot_decomposed.cpp,ideal,optimisation,4,2,1,1,0,1,3,0.00126
+far_cnot_decomposed.cpp,ideal,mapping,4,2,1,1,0,1,3,0.00023
+far_cnot_decomposed.cpp,ideal,routing,4,2,1,1,0,1,3,0.00178
+far_cnot_decomposed.cpp,ideal,translation,4,2,1,1,0,1,3,0.00095
+far_cnot_decomposed.cpp,ideal,scheduling,4,2,1,1,0,1,3,0.00498
+far_cnot_decomposed.cpp,ideal,backend,,,,,,,,0.00201
+far_cnot_decomposed.cpp,ideal,check 3,,,,,,,,0.00445
+far_cnot_decomposed.cpp,qmu-line-4,input,4,2,1,1,0,1,3,0.03575
+far_cnot_decomposed.cpp,qmu-line-4,optimisation,4,2,1,1,0,1,3,0.00155
+far_cnot_decomposed.cpp,qmu-line-4,mapping,4,2,1,1,0,1,3,0.01302
+far_cnot_decomposed.cpp,qmu-line-4,routing,4,2,1,1,0,1,3,0.00175
+far_cnot_decomposed.cpp,qmu-line-4,translation,6,4,3,1,0,1,5,0.00254
+far_cnot_decomposed.cpp,qmu-line-4,scheduling,6,4,3,1,0,1,5,0.01063
+far_cnot_decomposed.cpp,qmu-line-4,backend,,,,,,,,0.00363
+far_cnot_decomposed.cpp,qmu-line-4,check 3,,,,,,,,0.00560
+far_cnot_decomposed.cpp,qmu-star-5,input,4,2,1,1,0,1,3,0.03575
+far_cnot_decomposed.cpp,qmu-star-5,optimisation,4,2,1,1,0,1,3,0.00154
+far_cnot_decomposed.cpp,qmu-star-5,mapping,4,2,1,1,0,1,3,0.01402
+far_cnot_decomposed.cpp,qmu-star-5,routing,4,2,1,1,0,1,3,0.00200
+far_cnot_decomposed.cpp,qmu-star-5,translation,6,4,3,1,0,1,5,0.00300
+far_cnot_decomposed.cpp,qmu-star-5,scheduling,6,4,3,1,0,1,5,0.01160
+far_cnot_decomposed.cpp,qmu-star-5,backend,,,,,,,,0.00353
+far_cnot_decomposed.cpp,qmu-star-5,check 3,,,,,,,,0.00555
+far_cnot_decomposed.cpp,qmu-grid-6,input,4,2,1,1,0,1,3,0.03575
+far_cnot_decomposed.cpp,qmu-grid-6,optimisation,4,2,1,1,0,1,3,0.00148
+far_cnot_decomposed.cpp,qmu-grid-6,mapping,4,2,1,1,0,1,3,0.01307
+far_cnot_decomposed.cpp,qmu-grid-6,routing,4,2,1,1,0,1,3,0.00180
+far_cnot_decomposed.cpp,qmu-grid-6,translation,6,4,3,1,0,1,5,0.00250
+far_cnot_decomposed.cpp,qmu-grid-6,scheduling,6,4,3,1,0,1,5,0.00953
+far_cnot_decomposed.cpp,qmu-grid-6,backend,,,,,,,,0.00353
+far_cnot_decomposed.cpp,qmu-grid-6,check 3,,,,,,,,0.00512
+far_cnot_decomposed.cpp,ring-6,input,4,2,1,1,0,1,3,0.03575
+far_cnot_decomposed.cpp,ring-6,optimisation,4,2,1,1,0,1,3,0.00152
+far_cnot_decomposed.cpp,ring-6,mapping,4,2,1,1,0,1,3,0.01260
+far_cnot_decomposed.cpp,ring-6,routing,4,2,1,1,0,1,3,0.00175
+far_cnot_decomposed.cpp,ring-6,translation,6,4,3,1,0,1,5,0.00262
+far_cnot_decomposed.cpp,ring-6,scheduling,6,4,3,1,0,1,5,0.01001
+far_cnot_decomposed.cpp,ring-6,backend,,,,,,,,0.00363
+far_cnot_decomposed.cpp,ring-6,check 3,,,,,,,,0.00554
+far_cnot_decomposed.cpp,tree-7,input,4,2,1,1,0,1,3,0.03575
+far_cnot_decomposed.cpp,tree-7,optimisation,4,2,1,1,0,1,3,0.00137
+far_cnot_decomposed.cpp,tree-7,mapping,4,2,1,1,0,1,3,0.01237
+far_cnot_decomposed.cpp,tree-7,routing,4,2,1,1,0,1,3,0.00182
+far_cnot_decomposed.cpp,tree-7,translation,6,4,3,1,0,1,5,0.00254
+far_cnot_decomposed.cpp,tree-7,scheduling,6,4,3,1,0,1,5,0.00928
+far_cnot_decomposed.cpp,tree-7,backend,,,,,,,,0.00365
+far_cnot_decomposed.cpp,tree-7,check 3,,,,,,,,0.00540
+ghz4_decomposed.cpp,ideal,input,8,4,1,3,0,3,5,0.03476
+ghz4_decomposed.cpp,ideal,optimisation,8,4,1,3,0,3,5,0.00179
+ghz4_decomposed.cpp,ideal,mapping,8,4,1,3,0,3,5,0.00032
+ghz4_decomposed.cpp,ideal,routing,8,4,1,3,0,3,5,0.00349
+ghz4_decomposed.cpp,ideal,translation,8,4,1,3,0,3,5,0.00190
+ghz4_decomposed.cpp,ideal,scheduling,8,4,1,3,0,3,5,0.00698
+ghz4_decomposed.cpp,ideal,backend,,,,,,,,0.00437
+ghz4_decomposed.cpp,ideal,check 3,,,,,,,,0.00629
+ghz4_decomposed.cpp,qmu-line-4,input,8,4,1,3,0,3,5,0.03476
+ghz4_decomposed.cpp,qmu-line-4,optimisation,8,4,1,3,0,3,5,0.00229
+ghz4_decomposed.cpp,qmu-line-4,mapping,8,4,1,3,0,3,5,0.02481
+ghz4_decomposed.cpp,qmu-line-4,routing,8,4,1,3,0,3,5,0.00288
+ghz4_decomposed.cpp,qmu-line-4,translation,10,6,3,3,0,3,7,0.00364
+ghz4_decomposed.cpp,qmu-line-4,scheduling,10,6,3,3,0,3,7,0.01658
+ghz4_decomposed.cpp,qmu-line-4,backend,,,,,,,,0.00771
+ghz4_decomposed.cpp,qmu-line-4,check 3,,,,,,,,0.00884
+ghz4_decomposed.cpp,qmu-star-5,input,8,4,1,3,0,3,5,0.03476
+ghz4_decomposed.cpp,qmu-star-5,optimisation,8,4,1,3,0,3,5,0.00225
+ghz4_decomposed.cpp,qmu-star-5,mapping,8,4,1,3,0,3,5,0.02540
+ghz4_decomposed.cpp,qmu-star-5,routing,9,5,1,4,1,6,6,0.00374
+ghz4_decomposed.cpp,qmu-star-5,translation,13,9,3,6,0,6,10,0.00810
+ghz4_decomposed.cpp,qmu-star-5,scheduling,13,9,3,6,0,6,10,0.02629
+ghz4_decomposed.cpp,qmu-star-5,backend,,,,,,,,0.00829
+ghz4_decomposed.cpp,qmu-star-5,check 3,,,,,,,,0.00982
+ghz4_decomposed.cpp,qmu-grid-6,input,8,4,1,3,0,3,5,0.03476
+ghz4_decomposed.cpp,qmu-grid-6,optimisation,8,4,1,3,0,3,5,0.00223
+ghz4_decomposed.cpp,qmu-grid-6,mapping,8,4,1,3,0,3,5,0.02476
+ghz4_decomposed.cpp,qmu-grid-6,routing,8,4,1,3,0,3,5,0.00310
+ghz4_decomposed.cpp,qmu-grid-6,translation,10,6,3,3,0,3,7,0.00702
+ghz4_decomposed.cpp,qmu-grid-6,scheduling,10,6,3,3,0,3,7,0.02200
+ghz4_decomposed.cpp,qmu-grid-6,backend,,,,,,,,0.00749
+ghz4_decomposed.cpp,qmu-grid-6,check 3,,,,,,,,0.00893
+ghz4_decomposed.cpp,ring-6,input,8,4,1,3,0,3,5,0.03476
+ghz4_decomposed.cpp,ring-6,optimisation,8,4,1,3,0,3,5,0.00243
+ghz4_decomposed.cpp,ring-6,mapping,8,4,1,3,0,3,5,0.02108
+ghz4_decomposed.cpp,ring-6,routing,8,4,1,3,0,3,5,0.00284
+ghz4_decomposed.cpp,ring-6,translation,10,6,3,3,0,3,7,0.00349
+ghz4_decomposed.cpp,ring-6,scheduling,10,6,3,3,0,3,7,0.01793
+ghz4_decomposed.cpp,ring-6,backend,,,,,,,,0.00733
+ghz4_decomposed.cpp,ring-6,check 3,,,,,,,,0.00850
+ghz4_decomposed.cpp,tree-7,input,8,4,1,3,0,3,5,0.03476
+ghz4_decomposed.cpp,tree-7,optimisation,8,4,1,3,0,3,5,0.00246
+ghz4_decomposed.cpp,tree-7,mapping,8,4,1,3,0,3,5,0.02469
+ghz4_decomposed.cpp,tree-7,routing,8,4,1,3,0,3,5,0.00332
+ghz4_decomposed.cpp,tree-7,translation,10,6,3,3,0,3,7,0.00547
+ghz4_decomposed.cpp,tree-7,scheduling,10,6,3,3,0,3,7,0.02496
+ghz4_decomposed.cpp,tree-7,backend,,,,,,,,0.00716
+ghz4_decomposed.cpp,tree-7,check 3,,,,,,,,0.00960
+grover2_decomposed.cpp,ideal,input,18,16,14,2,0,2,12,0.04655
+grover2_decomposed.cpp,ideal,optimisation,14,12,10,2,0,2,9,0.00267
+grover2_decomposed.cpp,ideal,mapping,14,12,10,2,0,2,9,0.00041
+grover2_decomposed.cpp,ideal,routing,14,12,10,2,0,2,9,0.00385
+grover2_decomposed.cpp,ideal,translation,14,12,10,2,0,2,9,0.00356
+grover2_decomposed.cpp,ideal,scheduling,14,12,10,2,0,2,9,0.01128
+grover2_decomposed.cpp,ideal,backend,,,,,,,,0.00570
+grover2_decomposed.cpp,ideal,check 3,,,,,,,,0.00738
+grover2_decomposed.cpp,qmu-line-4,input,18,16,14,2,0,2,12,0.04655
+grover2_decomposed.cpp,qmu-line-4,optimisation,14,12,10,2,0,2,9,0.00367
+grover2_decomposed.cpp,qmu-line-4,mapping,14,12,10,2,0,2,9,0.02869
+grover2_decomposed.cpp,qmu-line-4,routing,14,12,10,2,0,2,9,0.00387
+grover2_decomposed.cpp,qmu-line-4,translation,17,15,13,2,0,2,12,0.00826
+grover2_decomposed.cpp,qmu-line-4,scheduling,17,15,13,2,0,2,12,0.02566
+grover2_decomposed.cpp,qmu-line-4,backend,,,,,,,,0.01043
+grover2_decomposed.cpp,qmu-line-4,check 3,,,,,,,,0.01101
+grover2_decomposed.cpp,qmu-star-5,input,18,16,14,2,0,2,12,0.04655
+grover2_decomposed.cpp,qmu-star-5,optimisation,14,12,10,2,0,2,9,0.00327
+grover2_decomposed.cpp,qmu-star-5,mapping,14,12,10,2,0,2,9,0.03029
+grover2_decomposed.cpp,qmu-star-5,routing,14,12,10,2,0,2,9,0.00399
+grover2_decomposed.cpp,qmu-star-5,translation,17,15,13,2,0,2,12,0.00870
+grover2_decomposed.cpp,qmu-star-5,scheduling,17,15,13,2,0,2,12,0.02944
+grover2_decomposed.cpp,qmu-star-5,backend,,,,,,,,0.01020
+grover2_decomposed.cpp,qmu-star-5,check 3,,,,,,,,0.01140
+grover2_decomposed.cpp,qmu-grid-6,input,18,16,14,2,0,2,12,0.04655
+grover2_decomposed.cpp,qmu-grid-6,optimisation,14,12,10,2,0,2,9,0.00297
+grover2_decomposed.cpp,qmu-grid-6,mapping,14,12,10,2,0,2,9,0.02819
+grover2_decomposed.cpp,qmu-grid-6,routing,14,12,10,2,0,2,9,0.00381
+grover2_decomposed.cpp,qmu-grid-6,translation,17,15,13,2,0,2,12,0.00994
+grover2_decomposed.cpp,qmu-grid-6,scheduling,17,15,13,2,0,2,12,0.02620
+grover2_decomposed.cpp,qmu-grid-6,backend,,,,,,,,0.01029
+grover2_decomposed.cpp,qmu-grid-6,check 3,,,,,,,,0.01108
+grover2_decomposed.cpp,ring-6,input,18,16,14,2,0,2,12,0.04655
+grover2_decomposed.cpp,ring-6,optimisation,14,12,10,2,0,2,9,0.00358
+grover2_decomposed.cpp,ring-6,mapping,14,12,10,2,0,2,9,0.02907
+grover2_decomposed.cpp,ring-6,routing,14,12,10,2,0,2,9,0.00379
+grover2_decomposed.cpp,ring-6,translation,17,15,13,2,0,2,12,0.00822
+grover2_decomposed.cpp,ring-6,scheduling,17,15,13,2,0,2,12,0.02552
+grover2_decomposed.cpp,ring-6,backend,,,,,,,,0.01036
+grover2_decomposed.cpp,ring-6,check 3,,,,,,,,0.01102
+grover2_decomposed.cpp,tree-7,input,18,16,14,2,0,2,12,0.04655
+grover2_decomposed.cpp,tree-7,optimisation,14,12,10,2,0,2,9,0.00347
+grover2_decomposed.cpp,tree-7,mapping,14,12,10,2,0,2,9,0.02899
+grover2_decomposed.cpp,tree-7,routing,14,12,10,2,0,2,9,0.00382
+grover2_decomposed.cpp,tree-7,translation,17,15,13,2,0,2,12,0.00829
+grover2_decomposed.cpp,tree-7,scheduling,17,15,13,2,0,2,12,0.02604
+grover2_decomposed.cpp,tree-7,backend,,,,,,,,0.01044
+grover2_decomposed.cpp,tree-7,check 3,,,,,,,,0.01071
+toffoli_demo_decomposed.cpp,ideal,input,21,18,11,7,0,7,13,0.04899
+toffoli_demo_decomposed.cpp,ideal,optimisation,21,18,11,7,0,7,13,0.00700
+toffoli_demo_decomposed.cpp,ideal,mapping,21,18,11,7,0,7,13,0.00065
+toffoli_demo_decomposed.cpp,ideal,routing,21,18,11,7,0,7,13,0.00930
+toffoli_demo_decomposed.cpp,ideal,translation,21,18,11,7,0,7,13,0.00419
+toffoli_demo_decomposed.cpp,ideal,scheduling,21,18,11,7,0,7,13,0.02375
+toffoli_demo_decomposed.cpp,ideal,backend,,,,,,,,0.01215
+toffoli_demo_decomposed.cpp,ideal,check 3,,,,,,,,0.01338
+toffoli_demo_decomposed.cpp,qmu-line-4,input,21,18,11,7,0,7,13,0.04899
+toffoli_demo_decomposed.cpp,qmu-line-4,optimisation,21,18,11,7,0,7,13,0.00802
+toffoli_demo_decomposed.cpp,qmu-line-4,mapping,21,18,11,7,0,7,13,0.07156
+toffoli_demo_decomposed.cpp,qmu-line-4,routing,23,20,11,9,2,13,19,0.00894
+toffoli_demo_decomposed.cpp,qmu-line-4,translation,31,28,15,13,0,13,25,0.01566
+toffoli_demo_decomposed.cpp,qmu-line-4,scheduling,31,28,15,13,0,13,25,0.05605
+toffoli_demo_decomposed.cpp,qmu-line-4,backend,,,,,,,,0.02066
+toffoli_demo_decomposed.cpp,qmu-line-4,check 3,,,,,,,,0.02261
+toffoli_demo_decomposed.cpp,qmu-star-5,input,21,18,11,7,0,7,13,0.04899
+toffoli_demo_decomposed.cpp,qmu-star-5,optimisation,21,18,11,7,0,7,13,0.00901
+toffoli_demo_decomposed.cpp,qmu-star-5,mapping,21,18,11,7,0,7,13,0.06819
+toffoli_demo_decomposed.cpp,qmu-star-5,routing,23,20,11,9,2,13,19,0.00927
+toffoli_demo_decomposed.cpp,qmu-star-5,translation,31,28,15,13,0,13,25,0.01544
+toffoli_demo_decomposed.cpp,qmu-star-5,scheduling,31,28,15,13,0,13,25,0.06209
+toffoli_demo_decomposed.cpp,qmu-star-5,backend,,,,,,,,0.01915
+toffoli_demo_decomposed.cpp,qmu-star-5,check 3,,,,,,,,0.01918
+toffoli_demo_decomposed.cpp,qmu-grid-6,input,21,18,11,7,0,7,13,0.04899
+toffoli_demo_decomposed.cpp,qmu-grid-6,optimisation,21,18,11,7,0,7,13,0.00901
+toffoli_demo_decomposed.cpp,qmu-grid-6,mapping,21,18,11,7,0,7,13,0.07276
+toffoli_demo_decomposed.cpp,qmu-grid-6,routing,23,20,11,9,2,13,14,0.01023
+toffoli_demo_decomposed.cpp,qmu-grid-6,translation,29,26,15,11,0,11,17,0.01445
+toffoli_demo_decomposed.cpp,qmu-grid-6,scheduling,29,26,15,11,0,11,17,0.05470
+toffoli_demo_decomposed.cpp,qmu-grid-6,backend,,,,,,,,0.02173
+toffoli_demo_decomposed.cpp,qmu-grid-6,check 3,,,,,,,,0.01760
+toffoli_demo_decomposed.cpp,ring-6,input,21,18,11,7,0,7,13,0.04899
+toffoli_demo_decomposed.cpp,ring-6,optimisation,21,18,11,7,0,7,13,0.00556
+toffoli_demo_decomposed.cpp,ring-6,mapping,21,18,11,7,0,7,13,0.07418
+toffoli_demo_decomposed.cpp,ring-6,routing,24,21,11,10,3,16,13,0.01011
+toffoli_demo_decomposed.cpp,ring-6,translation,34,31,15,16,0,16,21,0.01426
+toffoli_demo_decomposed.cpp,ring-6,scheduling,34,31,15,16,0,16,21,0.05115
+toffoli_demo_decomposed.cpp,ring-6,backend,,,,,,,,0.02085
+toffoli_demo_decomposed.cpp,ring-6,check 3,,,,,,,,0.01893
+toffoli_demo_decomposed.cpp,tree-7,input,21,18,11,7,0,7,13,0.04899
+toffoli_demo_decomposed.cpp,tree-7,optimisation,21,18,11,7,0,7,13,0.01013
+toffoli_demo_decomposed.cpp,tree-7,mapping,21,18,11,7,0,7,13,0.07767
+toffoli_demo_decomposed.cpp,tree-7,routing,24,21,11,10,3,16,13,0.01047
+toffoli_demo_decomposed.cpp,tree-7,translation,34,31,15,16,0,16,21,0.01586
+toffoli_demo_decomposed.cpp,tree-7,scheduling,34,31,15,16,0,16,21,0.06045
+toffoli_demo_decomposed.cpp,tree-7,backend,,,,,,,,0.02195
+toffoli_demo_decomposed.cpp,tree-7,check 3,,,,,,,,0.01983
+all_gates.qc,ideal,input,21,18,15,3,1,5,9,0.06717
+all_gates.qc,ideal,optimisation,16,13,10,3,1,5,8,0.00747
+all_gates.qc,ideal,mapping,16,13,10,3,1,5,8,0.00050
+all_gates.qc,ideal,routing,16,13,10,3,1,5,8,0.00661
+all_gates.qc,ideal,translation,23,20,15,5,0,5,12,0.00977
+all_gates.qc,ideal,scheduling,23,20,15,5,0,5,12,0.02254
+all_gates.qc,ideal,backend,,,,,,,,0.01522
+all_gates.qc,ideal,check 3,,,,,,,,0.01531
+all_gates.qc,qmu-line-4,input,21,18,15,3,1,5,9,0.06717
+all_gates.qc,qmu-line-4,optimisation,16,13,10,3,1,5,8,0.00942
+all_gates.qc,qmu-line-4,mapping,16,13,10,3,1,5,8,0.04365
+all_gates.qc,qmu-line-4,routing,17,14,10,4,2,8,9,0.00581
+all_gates.qc,qmu-line-4,translation,27,24,16,8,0,8,14,0.01025
+all_gates.qc,qmu-line-4,scheduling,27,24,16,8,0,8,14,0.04111
+all_gates.qc,qmu-line-4,backend,,,,,,,,0.01653
+all_gates.qc,qmu-line-4,check 3,,,,,,,,0.01681
+all_gates.qc,qmu-star-5,input,21,18,15,3,1,5,9,0.06717
+all_gates.qc,qmu-star-5,optimisation,16,13,10,3,1,5,8,0.00640
+all_gates.qc,qmu-star-5,mapping,16,13,10,3,1,5,8,0.04438
+all_gates.qc,qmu-star-5,routing,17,14,10,4,2,8,9,0.00589
+all_gates.qc,qmu-star-5,translation,27,24,16,8,0,8,14,0.01269
+all_gates.qc,qmu-star-5,scheduling,27,24,16,8,0,8,14,0.05020
+all_gates.qc,qmu-star-5,backend,,,,,,,,0.01632
+all_gates.qc,qmu-star-5,check 3,,,,,,,,0.01662
+all_gates.qc,qmu-grid-6,input,21,18,15,3,1,5,9,0.06717
+all_gates.qc,qmu-grid-6,optimisation,16,13,10,3,1,5,8,0.01030
+all_gates.qc,qmu-grid-6,mapping,16,13,10,3,1,5,8,0.05057
+all_gates.qc,qmu-grid-6,routing,17,14,10,4,2,8,9,0.00619
+all_gates.qc,qmu-grid-6,translation,27,24,16,8,0,8,14,0.01509
+all_gates.qc,qmu-grid-6,scheduling,27,24,16,8,0,8,14,0.05394
+all_gates.qc,qmu-grid-6,backend,,,,,,,,0.02312
+all_gates.qc,qmu-grid-6,check 3,,,,,,,,0.02016
+all_gates.qc,ring-6,input,21,18,15,3,1,5,9,0.06717
+all_gates.qc,ring-6,optimisation,16,13,10,3,1,5,8,0.00733
+all_gates.qc,ring-6,mapping,16,13,10,3,1,5,8,0.04733
+all_gates.qc,ring-6,routing,17,14,10,4,2,8,9,0.00585
+all_gates.qc,ring-6,translation,27,24,16,8,0,8,14,0.01025
+all_gates.qc,ring-6,scheduling,27,24,16,8,0,8,14,0.04140
+all_gates.qc,ring-6,backend,,,,,,,,0.01612
+all_gates.qc,ring-6,check 3,,,,,,,,0.01725
+all_gates.qc,tree-7,input,21,18,15,3,1,5,9,0.06717
+all_gates.qc,tree-7,optimisation,16,13,10,3,1,5,8,0.00822
+all_gates.qc,tree-7,mapping,16,13,10,3,1,5,8,0.05225
+all_gates.qc,tree-7,routing,17,14,10,4,2,8,9,0.00642
+all_gates.qc,tree-7,translation,30,27,19,8,0,8,20,0.01370
+all_gates.qc,tree-7,scheduling,30,27,19,8,0,8,20,0.05555
+all_gates.qc,tree-7,backend,,,,,,,,0.02201
+all_gates.qc,tree-7,check 3,,,,,,,,0.02123
+asap_alap_demo.qc,ideal,input,9,5,2,3,0,3,5,0.03791
+asap_alap_demo.qc,ideal,optimisation,9,5,2,3,0,3,5,0.00230
+asap_alap_demo.qc,ideal,mapping,9,5,2,3,0,3,5,0.00036
+asap_alap_demo.qc,ideal,routing,9,5,2,3,0,3,5,0.00398
+asap_alap_demo.qc,ideal,translation,9,5,2,3,0,3,5,0.00203
+asap_alap_demo.qc,ideal,scheduling,9,5,2,3,0,3,5,0.00807
+asap_alap_demo.qc,ideal,backend,,,,,,,,0.00532
+asap_alap_demo.qc,ideal,check 3,,,,,,,,0.00773
+asap_alap_demo.qc,qmu-line-4,input,9,5,2,3,0,3,5,0.03791
+asap_alap_demo.qc,qmu-line-4,optimisation,9,5,2,3,0,3,5,0.00282
+asap_alap_demo.qc,qmu-line-4,mapping,9,5,2,3,0,3,5,0.02974
+asap_alap_demo.qc,qmu-line-4,routing,9,5,2,3,0,3,5,0.00317
+asap_alap_demo.qc,qmu-line-4,translation,11,7,4,3,0,3,7,0.00457
+asap_alap_demo.qc,qmu-line-4,scheduling,11,7,4,3,0,3,7,0.02008
+asap_alap_demo.qc,qmu-line-4,backend,,,,,,,,0.00900
+asap_alap_demo.qc,qmu-line-4,check 3,,,,,,,,0.01169
+asap_alap_demo.qc,qmu-star-5,input,9,5,2,3,0,3,5,0.03791
+asap_alap_demo.qc,qmu-star-5,optimisation,9,5,2,3,0,3,5,0.00304
+asap_alap_demo.qc,qmu-star-5,mapping,9,5,2,3,0,3,5,0.02780
+asap_alap_demo.qc,qmu-star-5,routing,10,6,2,4,1,6,6,0.00399
+asap_alap_demo.qc,qmu-star-5,translation,14,10,4,6,0,6,10,0.00696
+asap_alap_demo.qc,qmu-star-5,scheduling,14,10,4,6,0,6,10,0.02971
+asap_alap_demo.qc,qmu-star-5,backend,,,,,,,,0.00938
+asap_alap_demo.qc,qmu-star-5,check 3,,,,,,,,0.01079
+asap_alap_demo.qc,qmu-grid-6,input,9,5,2,3,0,3,5,0.03791
+asap_alap_demo.qc,qmu-grid-6,optimisation,9,5,2,3,0,3,5,0.00254
+asap_alap_demo.qc,qmu-grid-6,mapping,9,5,2,3,0,3,5,0.02970
+asap_alap_demo.qc,qmu-grid-6,routing,9,5,2,3,0,3,5,0.00340
+asap_alap_demo.qc,qmu-grid-6,translation,11,7,4,3,0,3,7,0.00888
+asap_alap_demo.qc,qmu-grid-6,scheduling,11,7,4,3,0,3,7,0.02636
+asap_alap_demo.qc,qmu-grid-6,backend,,,,,,,,0.00789
+asap_alap_demo.qc,qmu-grid-6,check 3,,,,,,,,0.00947
+asap_alap_demo.qc,ring-6,input,9,5,2,3,0,3,5,0.03791
+asap_alap_demo.qc,ring-6,optimisation,9,5,2,3,0,3,5,0.00251
+asap_alap_demo.qc,ring-6,mapping,9,5,2,3,0,3,5,0.02311
+asap_alap_demo.qc,ring-6,routing,9,5,2,3,0,3,5,0.00316
+asap_alap_demo.qc,ring-6,translation,11,7,4,3,0,3,7,0.00443
+asap_alap_demo.qc,ring-6,scheduling,11,7,4,3,0,3,7,0.01646
+asap_alap_demo.qc,ring-6,backend,,,,,,,,0.00708
+asap_alap_demo.qc,ring-6,check 3,,,,,,,,0.00919
+asap_alap_demo.qc,tree-7,input,9,5,2,3,0,3,5,0.03791
+asap_alap_demo.qc,tree-7,optimisation,9,5,2,3,0,3,5,0.00307
+asap_alap_demo.qc,tree-7,mapping,9,5,2,3,0,3,5,0.02831
+asap_alap_demo.qc,tree-7,routing,9,5,2,3,0,3,5,0.00357
+asap_alap_demo.qc,tree-7,translation,11,7,4,3,0,3,7,0.00670
+asap_alap_demo.qc,tree-7,scheduling,11,7,4,3,0,3,7,0.02907
+asap_alap_demo.qc,tree-7,backend,,,,,,,,0.00847
+asap_alap_demo.qc,tree-7,check 3,,,,,,,,0.00952
+barriers.qc,ideal,input,7,5,4,1,0,1,5,0.02908
+barriers.qc,ideal,optimisation,7,5,4,1,0,1,5,0.00232
+barriers.qc,ideal,mapping,7,5,4,1,0,1,5,0.00031
+barriers.qc,ideal,routing,7,5,4,1,0,1,5,0.00291
+barriers.qc,ideal,translation,7,5,4,1,0,1,5,0.00171
+barriers.qc,ideal,scheduling,7,5,4,1,0,1,5,0.00730
+barriers.qc,ideal,backend,,,,,,,,0.00396
+barriers.qc,ideal,check 3,,,,,,,,0.00562
+barriers.qc,qmu-line-4,input,7,5,4,1,0,1,5,0.02908
+barriers.qc,qmu-line-4,optimisation,7,5,4,1,0,1,5,0.00264
+barriers.qc,qmu-line-4,mapping,7,5,4,1,0,1,5,0.02837
+barriers.qc,qmu-line-4,routing,7,5,4,1,0,1,5,0.00334
+barriers.qc,qmu-line-4,translation,11,9,8,1,0,1,9,0.00693
+barriers.qc,qmu-line-4,scheduling,11,9,8,1,0,1,9,0.02776
+barriers.qc,qmu-line-4,backend,,,,,,,,0.00817
+barriers.qc,qmu-line-4,check 3,,,,,,,,0.01043
+barriers.qc,qmu-star-5,input,7,5,4,1,0,1,5,0.02908
+barriers.qc,qmu-star-5,optimisation,7,5,4,1,0,1,5,0.00234
+barriers.qc,qmu-star-5,mapping,7,5,4,1,0,1,5,0.02217
+barriers.qc,qmu-star-5,routing,7,5,4,1,0,1,5,0.00302
+barriers.qc,qmu-star-5,translation,11,9,8,1,0,1,9,0.00584
+barriers.qc,qmu-star-5,scheduling,11,9,8,1,0,1,9,0.01747
+barriers.qc,qmu-star-5,backend,,,,,,,,0.00702
+barriers.qc,qmu-star-5,check 3,,,,,,,,0.00904
+barriers.qc,qmu-grid-6,input,7,5,4,1,0,1,5,0.02908
+barriers.qc,qmu-grid-6,optimisation,7,5,4,1,0,1,5,0.00261
+barriers.qc,qmu-grid-6,mapping,7,5,4,1,0,1,5,0.02601
+barriers.qc,qmu-grid-6,routing,7,5,4,1,0,1,5,0.00326
+barriers.qc,qmu-grid-6,translation,11,9,8,1,0,1,9,0.00660
+barriers.qc,qmu-grid-6,scheduling,11,9,8,1,0,1,9,0.02656
+barriers.qc,qmu-grid-6,backend,,,,,,,,0.00820
+barriers.qc,qmu-grid-6,check 3,,,,,,,,0.00957
+barriers.qc,ring-6,input,7,5,4,1,0,1,5,0.02908
+barriers.qc,ring-6,optimisation,7,5,4,1,0,1,5,0.00319
+barriers.qc,ring-6,mapping,7,5,4,1,0,1,5,0.02505
+barriers.qc,ring-6,routing,7,5,4,1,0,1,5,0.00349
+barriers.qc,ring-6,translation,11,9,8,1,0,1,9,0.00667
+barriers.qc,ring-6,scheduling,11,9,8,1,0,1,9,0.02492
+barriers.qc,ring-6,backend,,,,,,,,0.00902
+barriers.qc,ring-6,check 3,,,,,,,,0.00992
+barriers.qc,tree-7,input,7,5,4,1,0,1,5,0.02908
+barriers.qc,tree-7,optimisation,7,5,4,1,0,1,5,0.00263
+barriers.qc,tree-7,mapping,7,5,4,1,0,1,5,0.02224
+barriers.qc,tree-7,routing,7,5,4,1,0,1,5,0.00296
+barriers.qc,tree-7,translation,11,9,8,1,0,1,9,0.00603
+barriers.qc,tree-7,scheduling,11,9,8,1,0,1,9,0.01788
+barriers.qc,tree-7,backend,,,,,,,,0.00733
+barriers.qc,tree-7,check 3,,,,,,,,0.00925
+bell.qc,ideal,input,4,2,1,1,0,1,3,0.02669
+bell.qc,ideal,optimisation,4,2,1,1,0,1,3,0.00161
+bell.qc,ideal,mapping,4,2,1,1,0,1,3,0.00027
+bell.qc,ideal,routing,4,2,1,1,0,1,3,0.00233
+bell.qc,ideal,translation,4,2,1,1,0,1,3,0.00124
+bell.qc,ideal,scheduling,4,2,1,1,0,1,3,0.00469
+bell.qc,ideal,backend,,,,,,,,0.00210
+bell.qc,ideal,check 3,,,,,,,,0.00443
+bell.qc,qmu-line-4,input,4,2,1,1,0,1,3,0.02669
+bell.qc,qmu-line-4,optimisation,4,2,1,1,0,1,3,0.00166
+bell.qc,qmu-line-4,mapping,4,2,1,1,0,1,3,0.01485
+bell.qc,qmu-line-4,routing,4,2,1,1,0,1,3,0.00177
+bell.qc,qmu-line-4,translation,6,4,3,1,0,1,5,0.00247
+bell.qc,qmu-line-4,scheduling,6,4,3,1,0,1,5,0.01123
+bell.qc,qmu-line-4,backend,,,,,,,,0.00394
+bell.qc,qmu-line-4,check 3,,,,,,,,0.00609
+bell.qc,qmu-star-5,input,4,2,1,1,0,1,3,0.02669
+bell.qc,qmu-star-5,optimisation,4,2,1,1,0,1,3,0.00159
+bell.qc,qmu-star-5,mapping,4,2,1,1,0,1,3,0.01418
+bell.qc,qmu-star-5,routing,4,2,1,1,0,1,3,0.00202
+bell.qc,qmu-star-5,translation,6,4,3,1,0,1,5,0.00291
+bell.qc,qmu-star-5,scheduling,6,4,3,1,0,1,5,0.01303
+bell.qc,qmu-star-5,backend,,,,,,,,0.00390
+bell.qc,qmu-star-5,check 3,,,,,,,,0.00626
+bell.qc,qmu-grid-6,input,4,2,1,1,0,1,3,0.02669
+bell.qc,qmu-grid-6,optimisation,4,2,1,1,0,1,3,0.00158
+bell.qc,qmu-grid-6,mapping,4,2,1,1,0,1,3,0.01315
+bell.qc,qmu-grid-6,routing,4,2,1,1,0,1,3,0.00180
+bell.qc,qmu-grid-6,translation,6,4,3,1,0,1,5,0.00267
+bell.qc,qmu-grid-6,scheduling,6,4,3,1,0,1,5,0.01138
+bell.qc,qmu-grid-6,backend,,,,,,,,0.00382
+bell.qc,qmu-grid-6,check 3,,,,,,,,0.00605
+bell.qc,ring-6,input,4,2,1,1,0,1,3,0.02669
+bell.qc,ring-6,optimisation,4,2,1,1,0,1,3,0.00153
+bell.qc,ring-6,mapping,4,2,1,1,0,1,3,0.01248
+bell.qc,ring-6,routing,4,2,1,1,0,1,3,0.00204
+bell.qc,ring-6,translation,6,4,3,1,0,1,5,0.00253
+bell.qc,ring-6,scheduling,6,4,3,1,0,1,5,0.00974
+bell.qc,ring-6,backend,,,,,,,,0.00371
+bell.qc,ring-6,check 3,,,,,,,,0.00558
+bell.qc,tree-7,input,4,2,1,1,0,1,3,0.02669
+bell.qc,tree-7,optimisation,4,2,1,1,0,1,3,0.00154
+bell.qc,tree-7,mapping,4,2,1,1,0,1,3,0.01247
+bell.qc,tree-7,routing,4,2,1,1,0,1,3,0.00178
+bell.qc,tree-7,translation,6,4,3,1,0,1,5,0.00262
+bell.qc,tree-7,scheduling,6,4,3,1,0,1,5,0.00920
+bell.qc,tree-7,backend,,,,,,,,0.00340
+bell.qc,tree-7,check 3,,,,,,,,0.00546
+cancellations.qc,ideal,input,20,19,13,6,2,10,13,0.03520
+cancellations.qc,ideal,optimisation,2,1,1,0,0,0,1,0.00242
+cancellations.qc,ideal,mapping,2,1,1,0,0,0,1,0.00025
+cancellations.qc,ideal,routing,2,1,1,0,0,0,1,0.00122
+cancellations.qc,ideal,translation,2,1,1,0,0,0,1,0.00053
+cancellations.qc,ideal,scheduling,2,1,1,0,0,0,1,0.00266
+cancellations.qc,ideal,backend,,,,,,,,0.00103
+cancellations.qc,ideal,check 3,,,,,,,,0.00396
+cancellations.qc,qmu-line-4,input,20,19,13,6,2,10,13,0.03520
+cancellations.qc,qmu-line-4,optimisation,2,1,1,0,0,0,1,0.00281
+cancellations.qc,qmu-line-4,mapping,2,1,1,0,0,0,1,0.00874
+cancellations.qc,qmu-line-4,routing,2,1,1,0,0,0,1,0.00131
+cancellations.qc,qmu-line-4,translation,4,3,3,0,0,0,3,0.00221
+cancellations.qc,qmu-line-4,scheduling,4,3,3,0,0,0,3,0.00753
+cancellations.qc,qmu-line-4,backend,,,,,,,,0.00266
+cancellations.qc,qmu-line-4,check 3,,,,,,,,0.00539
+cancellations.qc,qmu-star-5,input,20,19,13,6,2,10,13,0.03520
+cancellations.qc,qmu-star-5,optimisation,2,1,1,0,0,0,1,0.00287
+cancellations.qc,qmu-star-5,mapping,2,1,1,0,0,0,1,0.01004
+cancellations.qc,qmu-star-5,routing,2,1,1,0,0,0,1,0.00141
+cancellations.qc,qmu-star-5,translation,4,3,3,0,0,0,3,0.00242
+cancellations.qc,qmu-star-5,scheduling,4,3,3,0,0,0,3,0.00874
+cancellations.qc,qmu-star-5,backend,,,,,,,,0.00368
+cancellations.qc,qmu-star-5,check 3,,,,,,,,0.00719
+cancellations.qc,qmu-grid-6,input,20,19,13,6,2,10,13,0.03520
+cancellations.qc,qmu-grid-6,optimisation,2,1,1,0,0,0,1,0.00284
+cancellations.qc,qmu-grid-6,mapping,2,1,1,0,0,0,1,0.00868
+cancellations.qc,qmu-grid-6,routing,2,1,1,0,0,0,1,0.00129
+cancellations.qc,qmu-grid-6,translation,4,3,3,0,0,0,3,0.00219
+cancellations.qc,qmu-grid-6,scheduling,4,3,3,0,0,0,3,0.00643
+cancellations.qc,qmu-grid-6,backend,,,,,,,,0.00261
+cancellations.qc,qmu-grid-6,check 3,,,,,,,,0.00526
+cancellations.qc,ring-6,input,20,19,13,6,2,10,13,0.03520
+cancellations.qc,ring-6,optimisation,2,1,1,0,0,0,1,0.00274
+cancellations.qc,ring-6,mapping,2,1,1,0,0,0,1,0.00924
+cancellations.qc,ring-6,routing,2,1,1,0,0,0,1,0.00128
+cancellations.qc,ring-6,translation,4,3,3,0,0,0,3,0.00239
+cancellations.qc,ring-6,scheduling,4,3,3,0,0,0,3,0.00702
+cancellations.qc,ring-6,backend,,,,,,,,0.00287
+cancellations.qc,ring-6,check 3,,,,,,,,0.00573
+cancellations.qc,tree-7,input,20,19,13,6,2,10,13,0.03520
+cancellations.qc,tree-7,optimisation,2,1,1,0,0,0,1,0.00306
+cancellations.qc,tree-7,mapping,2,1,1,0,0,0,1,0.01014
+cancellations.qc,tree-7,routing,2,1,1,0,0,0,1,0.00128
+cancellations.qc,tree-7,translation,4,3,3,0,0,0,3,0.00247
+cancellations.qc,tree-7,scheduling,4,3,3,0,0,0,3,0.00717
+cancellations.qc,tree-7,backend,,,,,,,,0.00302
+cancellations.qc,tree-7,check 3,,,,,,,,0.00588
+far_cnot.qc,ideal,input,4,2,1,1,0,1,3,0.02536
+far_cnot.qc,ideal,optimisation,4,2,1,1,0,1,3,0.00116
+far_cnot.qc,ideal,mapping,4,2,1,1,0,1,3,0.00022
+far_cnot.qc,ideal,routing,4,2,1,1,0,1,3,0.00171
+far_cnot.qc,ideal,translation,4,2,1,1,0,1,3,0.00093
+far_cnot.qc,ideal,scheduling,4,2,1,1,0,1,3,0.00368
+far_cnot.qc,ideal,backend,,,,,,,,0.00190
+far_cnot.qc,ideal,check 3,,,,,,,,0.00375
+far_cnot.qc,qmu-line-4,input,4,2,1,1,0,1,3,0.02536
+far_cnot.qc,qmu-line-4,optimisation,4,2,1,1,0,1,3,0.00178
+far_cnot.qc,qmu-line-4,mapping,4,2,1,1,0,1,3,0.01622
+far_cnot.qc,qmu-line-4,routing,4,2,1,1,0,1,3,0.00211
+far_cnot.qc,qmu-line-4,translation,6,4,3,1,0,1,5,0.00370
+far_cnot.qc,qmu-line-4,scheduling,6,4,3,1,0,1,5,0.01291
+far_cnot.qc,qmu-line-4,backend,,,,,,,,0.00563
+far_cnot.qc,qmu-line-4,check 3,,,,,,,,0.00821
+far_cnot.qc,qmu-star-5,input,4,2,1,1,0,1,3,0.02536
+far_cnot.qc,qmu-star-5,optimisation,4,2,1,1,0,1,3,0.00180
+far_cnot.qc,qmu-star-5,mapping,4,2,1,1,0,1,3,0.01489
+far_cnot.qc,qmu-star-5,routing,4,2,1,1,0,1,3,0.00198
+far_cnot.qc,qmu-star-5,translation,6,4,3,1,0,1,5,0.00304
+far_cnot.qc,qmu-star-5,scheduling,6,4,3,1,0,1,5,0.01355
+far_cnot.qc,qmu-star-5,backend,,,,,,,,0.00440
+far_cnot.qc,qmu-star-5,check 3,,,,,,,,0.00610
+far_cnot.qc,qmu-grid-6,input,4,2,1,1,0,1,3,0.02536
+far_cnot.qc,qmu-grid-6,optimisation,4,2,1,1,0,1,3,0.00144
+far_cnot.qc,qmu-grid-6,mapping,4,2,1,1,0,1,3,0.01291
+far_cnot.qc,qmu-grid-6,routing,4,2,1,1,0,1,3,0.00171
+far_cnot.qc,qmu-grid-6,translation,6,4,3,1,0,1,5,0.00258
+far_cnot.qc,qmu-grid-6,scheduling,6,4,3,1,0,1,5,0.01176
+far_cnot.qc,qmu-grid-6,backend,,,,,,,,0.00361
+far_cnot.qc,qmu-grid-6,check 3,,,,,,,,0.00628
+far_cnot.qc,ring-6,input,4,2,1,1,0,1,3,0.02536
+far_cnot.qc,ring-6,optimisation,4,2,1,1,0,1,3,0.00178
+far_cnot.qc,ring-6,mapping,4,2,1,1,0,1,3,0.01303
+far_cnot.qc,ring-6,routing,4,2,1,1,0,1,3,0.00176
+far_cnot.qc,ring-6,translation,6,4,3,1,0,1,5,0.00265
+far_cnot.qc,ring-6,scheduling,6,4,3,1,0,1,5,0.01011
+far_cnot.qc,ring-6,backend,,,,,,,,0.00375
+far_cnot.qc,ring-6,check 3,,,,,,,,0.00598
+far_cnot.qc,tree-7,input,4,2,1,1,0,1,3,0.02536
+far_cnot.qc,tree-7,optimisation,4,2,1,1,0,1,3,0.00148
+far_cnot.qc,tree-7,mapping,4,2,1,1,0,1,3,0.01282
+far_cnot.qc,tree-7,routing,4,2,1,1,0,1,3,0.00186
+far_cnot.qc,tree-7,translation,6,4,3,1,0,1,5,0.00255
+far_cnot.qc,tree-7,scheduling,6,4,3,1,0,1,5,0.00889
+far_cnot.qc,tree-7,backend,,,,,,,,0.00360
+far_cnot.qc,tree-7,check 3,,,,,,,,0.00548
+ghz4.qc,ideal,input,8,4,1,3,0,3,5,0.03449
+ghz4.qc,ideal,optimisation,8,4,1,3,0,3,5,0.00189
+ghz4.qc,ideal,mapping,8,4,1,3,0,3,5,0.00035
+ghz4.qc,ideal,routing,8,4,1,3,0,3,5,0.00331
+ghz4.qc,ideal,translation,8,4,1,3,0,3,5,0.00168
+ghz4.qc,ideal,scheduling,8,4,1,3,0,3,5,0.00727
+ghz4.qc,ideal,backend,,,,,,,,0.00430
+ghz4.qc,ideal,check 3,,,,,,,,0.00665
+ghz4.qc,qmu-line-4,input,8,4,1,3,0,3,5,0.03449
+ghz4.qc,qmu-line-4,optimisation,8,4,1,3,0,3,5,0.00223
+ghz4.qc,qmu-line-4,mapping,8,4,1,3,0,3,5,0.02609
+ghz4.qc,qmu-line-4,routing,8,4,1,3,0,3,5,0.00292
+ghz4.qc,qmu-line-4,translation,10,6,3,3,0,3,7,0.00363
+ghz4.qc,qmu-line-4,scheduling,10,6,3,3,0,3,7,0.01690
+ghz4.qc,qmu-line-4,backend,,,,,,,,0.00786
+ghz4.qc,qmu-line-4,check 3,,,,,,,,0.00921
+ghz4.qc,qmu-star-5,input,8,4,1,3,0,3,5,0.03449
+ghz4.qc,qmu-star-5,optimisation,8,4,1,3,0,3,5,0.00235
+ghz4.qc,qmu-star-5,mapping,8,4,1,3,0,3,5,0.02754
+ghz4.qc,qmu-star-5,routing,9,5,1,4,1,6,6,0.00380
+ghz4.qc,qmu-star-5,translation,13,9,3,6,0,6,10,0.00806
+ghz4.qc,qmu-star-5,scheduling,13,9,3,6,0,6,10,0.02925
+ghz4.qc,qmu-star-5,backend,,,,,,,,0.00851
+ghz4.qc,qmu-star-5,check 3,,,,,,,,0.01012
+ghz4.qc,qmu-grid-6,input,8,4,1,3,0,3,5,0.03449
+ghz4.qc,qmu-grid-6,optimisation,8,4,1,3,0,3,5,0.00249
+ghz4.qc,qmu-grid-6,mapping,8,4,1,3,0,3,5,0.02578
+ghz4.qc,qmu-grid-6,routing,8,4,1,3,0,3,5,0.00313
+ghz4.qc,qmu-grid-6,translation,10,6,3,3,0,3,7,0.00754
+ghz4.qc,qmu-grid-6,scheduling,10,6,3,3,0,3,7,0.02417
+ghz4.qc,qmu-grid-6,backend,,,,,,,,0.00844
+ghz4.qc,qmu-grid-6,check 3,,,,,,,,0.00955
+ghz4.qc,ring-6,input,8,4,1,3,0,3,5,0.03449
+ghz4.qc,ring-6,optimisation,8,4,1,3,0,3,5,0.00225
+ghz4.qc,ring-6,mapping,8,4,1,3,0,3,5,0.02127
+ghz4.qc,ring-6,routing,8,4,1,3,0,3,5,0.00284
+ghz4.qc,ring-6,translation,10,6,3,3,0,3,7,0.00358
+ghz4.qc,ring-6,scheduling,10,6,3,3,0,3,7,0.01474
+ghz4.qc,ring-6,backend,,,,,,,,0.00654
+ghz4.qc,ring-6,check 3,,,,,,,,0.00883
+ghz4.qc,tree-7,input,8,4,1,3,0,3,5,0.03449
+ghz4.qc,tree-7,optimisation,8,4,1,3,0,3,5,0.00236
+ghz4.qc,tree-7,mapping,8,4,1,3,0,3,5,0.02652
+ghz4.qc,tree-7,routing,8,4,1,3,0,3,5,0.00337
+ghz4.qc,tree-7,translation,10,6,3,3,0,3,7,0.00597
+ghz4.qc,tree-7,scheduling,10,6,3,3,0,3,7,0.02614
+ghz4.qc,tree-7,backend,,,,,,,,0.00766
+ghz4.qc,tree-7,check 3,,,,,,,,0.00913
+grover2.qc,ideal,input,18,16,14,2,0,2,12,0.02952
+grover2.qc,ideal,optimisation,14,12,10,2,0,2,9,0.00317
+grover2.qc,ideal,mapping,14,12,10,2,0,2,9,0.00047
+grover2.qc,ideal,routing,14,12,10,2,0,2,9,0.00460
+grover2.qc,ideal,translation,14,12,10,2,0,2,9,0.00351
+grover2.qc,ideal,scheduling,14,12,10,2,0,2,9,0.01327
+grover2.qc,ideal,backend,,,,,,,,0.00699
+grover2.qc,ideal,check 3,,,,,,,,0.00731
+grover2.qc,qmu-line-4,input,18,16,14,2,0,2,12,0.02952
+grover2.qc,qmu-line-4,optimisation,14,12,10,2,0,2,9,0.00356
+grover2.qc,qmu-line-4,mapping,14,12,10,2,0,2,9,0.03076
+grover2.qc,qmu-line-4,routing,14,12,10,2,0,2,9,0.00392
+grover2.qc,qmu-line-4,translation,17,15,13,2,0,2,12,0.01064
+grover2.qc,qmu-line-4,scheduling,17,15,13,2,0,2,12,0.02981
+grover2.qc,qmu-line-4,backend,,,,,,,,0.01289
+grover2.qc,qmu-line-4,check 3,,,,,,,,0.01213
+grover2.qc,qmu-star-5,input,18,16,14,2,0,2,12,0.02952
+grover2.qc,qmu-star-5,optimisation,14,12,10,2,0,2,9,0.00335
+grover2.qc,qmu-star-5,mapping,14,12,10,2,0,2,9,0.03110
+grover2.qc,qmu-star-5,routing,14,12,10,2,0,2,9,0.00401
+grover2.qc,qmu-star-5,translation,17,15,13,2,0,2,12,0.00906
+grover2.qc,qmu-star-5,scheduling,17,15,13,2,0,2,12,0.02912
+grover2.qc,qmu-star-5,backend,,,,,,,,0.01116
+grover2.qc,qmu-star-5,check 3,,,,,,,,0.01149
+grover2.qc,qmu-grid-6,input,18,16,14,2,0,2,12,0.02952
+grover2.qc,qmu-grid-6,optimisation,14,12,10,2,0,2,9,0.00337
+grover2.qc,qmu-grid-6,mapping,14,12,10,2,0,2,9,0.02840
+grover2.qc,qmu-grid-6,routing,14,12,10,2,0,2,9,0.00383
+grover2.qc,qmu-grid-6,translation,17,15,13,2,0,2,12,0.00846
+grover2.qc,qmu-grid-6,scheduling,17,15,13,2,0,2,12,0.02726
+grover2.qc,qmu-grid-6,backend,,,,,,,,0.01056
+grover2.qc,qmu-grid-6,check 3,,,,,,,,0.01094
+grover2.qc,ring-6,input,18,16,14,2,0,2,12,0.02952
+grover2.qc,ring-6,optimisation,14,12,10,2,0,2,9,0.00301
+grover2.qc,ring-6,mapping,14,12,10,2,0,2,9,0.02797
+grover2.qc,ring-6,routing,14,12,10,2,0,2,9,0.00378
+grover2.qc,ring-6,translation,17,15,13,2,0,2,12,0.01016
+grover2.qc,ring-6,scheduling,17,15,13,2,0,2,12,0.02539
+grover2.qc,ring-6,backend,,,,,,,,0.01066
+grover2.qc,ring-6,check 3,,,,,,,,0.01100
+grover2.qc,tree-7,input,18,16,14,2,0,2,12,0.02952
+grover2.qc,tree-7,optimisation,14,12,10,2,0,2,9,0.00342
+grover2.qc,tree-7,mapping,14,12,10,2,0,2,9,0.02888
+grover2.qc,tree-7,routing,14,12,10,2,0,2,9,0.00384
+grover2.qc,tree-7,translation,17,15,13,2,0,2,12,0.00784
+grover2.qc,tree-7,scheduling,17,15,13,2,0,2,12,0.02616
+grover2.qc,tree-7,backend,,,,,,,,0.00990
+grover2.qc,tree-7,check 3,,,,,,,,0.01053
+one_qubit.qc,ideal,input,4,3,3,0,0,0,4,0.03361
+one_qubit.qc,ideal,optimisation,4,3,3,0,0,0,4,0.00135
+one_qubit.qc,ideal,mapping,4,3,3,0,0,0,4,0.00023
+one_qubit.qc,ideal,routing,4,3,3,0,0,0,4,0.00181
+one_qubit.qc,ideal,translation,4,3,3,0,0,0,4,0.00102
+one_qubit.qc,ideal,scheduling,4,3,3,0,0,0,4,0.00459
+one_qubit.qc,ideal,backend,,,,,,,,0.00217
+one_qubit.qc,ideal,check 3,,,,,,,,0.00453
+one_qubit.qc,qmu-line-4,input,4,3,3,0,0,0,4,0.03361
+one_qubit.qc,qmu-line-4,optimisation,4,3,3,0,0,0,4,0.00129
+one_qubit.qc,qmu-line-4,mapping,4,3,3,0,0,0,4,0.01060
+one_qubit.qc,qmu-line-4,routing,4,3,3,0,0,0,4,0.00159
+one_qubit.qc,qmu-line-4,translation,6,5,5,0,0,0,6,0.00254
+one_qubit.qc,qmu-line-4,scheduling,6,5,5,0,0,0,6,0.00929
+one_qubit.qc,qmu-line-4,backend,,,,,,,,0.00328
+one_qubit.qc,qmu-line-4,check 3,,,,,,,,0.00494
+one_qubit.qc,qmu-star-5,input,4,3,3,0,0,0,4,0.03361
+one_qubit.qc,qmu-star-5,optimisation,4,3,3,0,0,0,4,0.00132
+one_qubit.qc,qmu-star-5,mapping,4,3,3,0,0,0,4,0.01082
+one_qubit.qc,qmu-star-5,routing,4,3,3,0,0,0,4,0.00158
+one_qubit.qc,qmu-star-5,translation,6,5,5,0,0,0,6,0.00270
+one_qubit.qc,qmu-star-5,scheduling,6,5,5,0,0,0,6,0.00833
+one_qubit.qc,qmu-star-5,backend,,,,,,,,0.00339
+one_qubit.qc,qmu-star-5,check 3,,,,,,,,0.00522
+one_qubit.qc,qmu-grid-6,input,4,3,3,0,0,0,4,0.03361
+one_qubit.qc,qmu-grid-6,optimisation,4,3,3,0,0,0,4,0.00131
+one_qubit.qc,qmu-grid-6,mapping,4,3,3,0,0,0,4,0.01073
+one_qubit.qc,qmu-grid-6,routing,4,3,3,0,0,0,4,0.00158
+one_qubit.qc,qmu-grid-6,translation,6,5,5,0,0,0,6,0.00264
+one_qubit.qc,qmu-grid-6,scheduling,6,5,5,0,0,0,6,0.00816
+one_qubit.qc,qmu-grid-6,backend,,,,,,,,0.00323
+one_qubit.qc,qmu-grid-6,check 3,,,,,,,,0.00471
+one_qubit.qc,ring-6,input,4,3,3,0,0,0,4,0.03361
+one_qubit.qc,ring-6,optimisation,4,3,3,0,0,0,4,0.00176
+one_qubit.qc,ring-6,mapping,4,3,3,0,0,0,4,0.01310
+one_qubit.qc,ring-6,routing,4,3,3,0,0,0,4,0.00170
+one_qubit.qc,ring-6,translation,6,5,5,0,0,0,6,0.00295
+one_qubit.qc,ring-6,scheduling,6,5,5,0,0,0,6,0.01044
+one_qubit.qc,ring-6,backend,,,,,,,,0.00385
+one_qubit.qc,ring-6,check 3,,,,,,,,0.00538
+one_qubit.qc,tree-7,input,4,3,3,0,0,0,4,0.03361
+one_qubit.qc,tree-7,optimisation,4,3,3,0,0,0,4,0.00140
+one_qubit.qc,tree-7,mapping,4,3,3,0,0,0,4,0.01138
+one_qubit.qc,tree-7,routing,4,3,3,0,0,0,4,0.00163
+one_qubit.qc,tree-7,translation,6,5,5,0,0,0,6,0.00281
+one_qubit.qc,tree-7,scheduling,6,5,5,0,0,0,6,0.00818
+one_qubit.qc,tree-7,backend,,,,,,,,0.00345
+one_qubit.qc,tree-7,check 3,,,,,,,,0.00502
+qft4.qc,ideal,input,40,36,22,14,2,18,23,0.05199
+qft4.qc,ideal,optimisation,40,36,22,14,2,18,23,0.01393
+qft4.qc,ideal,mapping,40,36,22,14,2,18,23,0.00120
+qft4.qc,ideal,routing,40,36,22,14,2,18,23,0.01790
+qft4.qc,ideal,translation,44,40,22,18,0,18,25,0.01956
+qft4.qc,ideal,scheduling,44,40,22,18,0,18,25,0.05102
+qft4.qc,ideal,backend,,,,,,,,0.03714
+qft4.qc,ideal,check 3,,,,,,,,0.03870
+qft4.qc,qmu-line-4,input,40,36,22,14,2,18,23,0.05199
+qft4.qc,qmu-line-4,optimisation,40,36,22,14,2,18,23,0.01252
+qft4.qc,qmu-line-4,mapping,40,36,22,14,2,18,23,0.13525
+qft4.qc,qmu-line-4,routing,43,39,22,17,5,27,26,0.01567
+qft4.qc,qmu-line-4,translation,61,57,30,27,0,27,38,0.03096
+qft4.qc,qmu-line-4,scheduling,61,57,30,27,0,27,38,0.11013
+qft4.qc,qmu-line-4,backend,,,,,,,,0.04501
+qft4.qc,qmu-line-4,check 3,,,,,,,,0.03800
+qft4.qc,qmu-star-5,input,40,36,22,14,2,18,23,0.05199
+qft4.qc,qmu-star-5,optimisation,40,36,22,14,2,18,23,0.01154
+qft4.qc,qmu-star-5,mapping,40,36,22,14,2,18,23,0.13467
+qft4.qc,qmu-star-5,routing,43,39,22,17,5,27,32,0.01523
+qft4.qc,qmu-star-5,translation,61,57,30,27,0,27,50,0.02992
+qft4.qc,qmu-star-5,scheduling,61,57,30,27,0,27,50,0.10078
+qft4.qc,qmu-star-5,backend,,,,,,,,0.03809
+qft4.qc,qmu-star-5,check 3,,,,,,,,0.03713
+qft4.qc,qmu-grid-6,input,40,36,22,14,2,18,23,0.05199
+qft4.qc,qmu-grid-6,optimisation,40,36,22,14,2,18,23,0.01206
+qft4.qc,qmu-grid-6,mapping,40,36,22,14,2,18,23,0.14352
+qft4.qc,qmu-grid-6,routing,42,38,22,16,4,24,25,0.01600
+qft4.qc,qmu-grid-6,translation,58,54,30,24,0,24,37,0.03076
+qft4.qc,qmu-grid-6,scheduling,58,54,30,24,0,24,37,0.11282
+qft4.qc,qmu-grid-6,backend,,,,,,,,0.04697
+qft4.qc,qmu-grid-6,check 3,,,,,,,,0.03981
+qft4.qc,ring-6,input,40,36,22,14,2,18,23,0.05199
+qft4.qc,ring-6,optimisation,40,36,22,14,2,18,23,0.01227
+qft4.qc,ring-6,mapping,40,36,22,14,2,18,23,0.13920
+qft4.qc,ring-6,routing,43,39,22,17,5,27,26,0.01712
+qft4.qc,ring-6,translation,61,57,30,27,0,27,38,0.03134
+qft4.qc,ring-6,scheduling,61,57,30,27,0,27,38,0.11269
+qft4.qc,ring-6,backend,,,,,,,,0.04176
+qft4.qc,ring-6,check 3,,,,,,,,0.03635
+qft4.qc,tree-7,input,40,36,22,14,2,18,23,0.05199
+qft4.qc,tree-7,optimisation,40,36,22,14,2,18,23,0.01210
+qft4.qc,tree-7,mapping,40,36,22,14,2,18,23,0.14606
+qft4.qc,tree-7,routing,43,39,22,17,5,27,26,0.01688
+qft4.qc,tree-7,translation,61,57,30,27,0,27,38,0.03007
+qft4.qc,tree-7,scheduling,61,57,30,27,0,27,38,0.10854
+qft4.qc,tree-7,backend,,,,,,,,0.03849
+qft4.qc,tree-7,check 3,,,,,,,,0.03904
+toffoli_demo.qc,ideal,input,21,18,11,7,0,7,13,0.04666
+toffoli_demo.qc,ideal,optimisation,21,18,11,7,0,7,13,0.00653
+toffoli_demo.qc,ideal,mapping,21,18,11,7,0,7,13,0.00058
+toffoli_demo.qc,ideal,routing,21,18,11,7,0,7,13,0.00725
+toffoli_demo.qc,ideal,translation,21,18,11,7,0,7,13,0.00343
+toffoli_demo.qc,ideal,scheduling,21,18,11,7,0,7,13,0.01804
+toffoli_demo.qc,ideal,backend,,,,,,,,0.01018
+toffoli_demo.qc,ideal,check 3,,,,,,,,0.01149
+toffoli_demo.qc,qmu-line-4,input,21,18,11,7,0,7,13,0.04666
+toffoli_demo.qc,qmu-line-4,optimisation,21,18,11,7,0,7,13,0.00918
+toffoli_demo.qc,qmu-line-4,mapping,21,18,11,7,0,7,13,0.07122
+toffoli_demo.qc,qmu-line-4,routing,23,20,11,9,2,13,19,0.00903
+toffoli_demo.qc,qmu-line-4,translation,31,28,15,13,0,13,25,0.01546
+toffoli_demo.qc,qmu-line-4,scheduling,31,28,15,13,0,13,25,0.05383
+toffoli_demo.qc,qmu-line-4,backend,,,,,,,,0.01902
+toffoli_demo.qc,qmu-line-4,check 3,,,,,,,,0.01874
+toffoli_demo.qc,qmu-star-5,input,21,18,11,7,0,7,13,0.04666
+toffoli_demo.qc,qmu-star-5,optimisation,21,18,11,7,0,7,13,0.00686
+toffoli_demo.qc,qmu-star-5,mapping,21,18,11,7,0,7,13,0.07478
+toffoli_demo.qc,qmu-star-5,routing,23,20,11,9,2,13,19,0.00956
+toffoli_demo.qc,qmu-star-5,translation,31,28,15,13,0,13,25,0.01588
+toffoli_demo.qc,qmu-star-5,scheduling,31,28,15,13,0,13,25,0.06241
+toffoli_demo.qc,qmu-star-5,backend,,,,,,,,0.02051
+toffoli_demo.qc,qmu-star-5,check 3,,,,,,,,0.01917
+toffoli_demo.qc,qmu-grid-6,input,21,18,11,7,0,7,13,0.04666
+toffoli_demo.qc,qmu-grid-6,optimisation,21,18,11,7,0,7,13,0.00926
+toffoli_demo.qc,qmu-grid-6,mapping,21,18,11,7,0,7,13,0.07903
+toffoli_demo.qc,qmu-grid-6,routing,23,20,11,9,2,13,14,0.01002
+toffoli_demo.qc,qmu-grid-6,translation,29,26,15,11,0,11,17,0.01504
+toffoli_demo.qc,qmu-grid-6,scheduling,29,26,15,11,0,11,17,0.05677
+toffoli_demo.qc,qmu-grid-6,backend,,,,,,,,0.02264
+toffoli_demo.qc,qmu-grid-6,check 3,,,,,,,,0.02072
+toffoli_demo.qc,ring-6,input,21,18,11,7,0,7,13,0.04666
+toffoli_demo.qc,ring-6,optimisation,21,18,11,7,0,7,13,0.00708
+toffoli_demo.qc,ring-6,mapping,21,18,11,7,0,7,13,0.07642
+toffoli_demo.qc,ring-6,routing,24,21,11,10,3,16,13,0.01040
+toffoli_demo.qc,ring-6,translation,34,31,15,16,0,16,21,0.01489
+toffoli_demo.qc,ring-6,scheduling,34,31,15,16,0,16,21,0.05044
+toffoli_demo.qc,ring-6,backend,,,,,,,,0.01997
+toffoli_demo.qc,ring-6,check 3,,,,,,,,0.01902
+toffoli_demo.qc,tree-7,input,21,18,11,7,0,7,13,0.04666
+toffoli_demo.qc,tree-7,optimisation,21,18,11,7,0,7,13,0.00934
+toffoli_demo.qc,tree-7,mapping,21,18,11,7,0,7,13,0.07769
+toffoli_demo.qc,tree-7,routing,24,21,11,10,3,16,13,0.01052
+toffoli_demo.qc,tree-7,translation,34,31,15,16,0,16,21,0.01502
+toffoli_demo.qc,tree-7,scheduling,34,31,15,16,0,16,21,0.05365
+toffoli_demo.qc,tree-7,backend,,,,,,,,0.02046
+toffoli_demo.qc,tree-7,check 3,,,,,,,,0.01865
+wide6.qc,ideal,input,22,16,5,11,0,11,8,0.03575
+wide6.qc,ideal,optimisation,22,16,5,11,0,11,8,0.00600
+wide6.qc,ideal,mapping,22,16,5,11,0,11,8,0.00065
+wide6.qc,ideal,routing,22,16,5,11,0,11,8,0.00901
+wide6.qc,ideal,translation,22,16,5,11,0,11,8,0.00458
+wide6.qc,ideal,scheduling,22,16,5,11,0,11,8,0.02215
+wide6.qc,ideal,backend,,,,,,,,0.01478
+wide6.qc,ideal,check 3,,,,,,,,0.01756
+wide6.qc,qmu-grid-6,input,22,16,5,11,0,11,8,0.03575
+wide6.qc,qmu-grid-6,optimisation,22,16,5,11,0,11,8,0.01104
+wide6.qc,qmu-grid-6,mapping,22,16,5,11,0,11,8,0.13759
+wide6.qc,qmu-grid-6,routing,24,18,5,13,2,17,10,0.01345
+wide6.qc,qmu-grid-6,translation,37,31,14,17,0,17,19,0.02432
+wide6.qc,qmu-grid-6,scheduling,37,31,14,17,0,17,19,0.09828
+wide6.qc,qmu-grid-6,backend,,,,,,,,0.02920
+wide6.qc,qmu-grid-6,check 3,,,,,,,,0.03257
+wide6.qc,ring-6,input,22,16,5,11,0,11,8,0.03575
+wide6.qc,ring-6,optimisation,22,16,5,11,0,11,8,0.00721
+wide6.qc,ring-6,mapping,22,16,5,11,0,11,8,0.11727
+wide6.qc,ring-6,routing,24,18,5,13,2,17,10,0.01170
+wide6.qc,ring-6,translation,37,31,14,17,0,17,19,0.01721
+wide6.qc,ring-6,scheduling,37,31,14,17,0,17,19,0.07313
+wide6.qc,ring-6,backend,,,,,,,,0.02580
+wide6.qc,ring-6,check 3,,,,,,,,0.02957
+wide6.qc,tree-7,input,22,16,5,11,0,11,8,0.03575
+wide6.qc,tree-7,optimisation,22,16,5,11,0,11,8,0.01135
+wide6.qc,tree-7,mapping,22,16,5,11,0,11,8,0.12209
+wide6.qc,tree-7,routing,26,20,5,15,4,23,14,0.01370
+wide6.qc,tree-7,translation,42,36,14,22,0,22,26,0.01879
+wide6.qc,tree-7,scheduling,42,36,14,22,0,22,26,0.09284
+wide6.qc,tree-7,backend,,,,,,,,0.02853
+wide6.qc,tree-7,check 3,,,,,,,,0.03172

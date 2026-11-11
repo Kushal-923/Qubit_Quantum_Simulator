@@ -1,0 +1,16 @@
+{
+  "name": "gate_zoo",
+  "num_qubits": 3,
+  "num_clbits": 1,
+  "operations": [
+    {"name": "x", "qubits": [0]},
+    {"name": "rx", "qubits": [1], "params": [0.3]},
+    {"name": "ry", "qubits": [1], "params": [-1.25]},
+    {"name": "rz", "qubits": [2], "params": [3.141592653589793]},
+    {"name": "u", "qubits": [0], "params": [0.1, 0.2, 0.3]},
+    {"name": "t", "qubits": [2]},
+    {"name": "cz", "qubits": [2, 1]},
+    {"name": "ccx", "qubits": [0, 1, 2]},
+    {"name": "measure", "qubits": [2], "clbits": [0]}
+  ]
+}

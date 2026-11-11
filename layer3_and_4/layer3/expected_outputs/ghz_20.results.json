@@ -1,0 +1,20 @@
+{
+  "backend": "layer3-sim-py",
+  "version": "0.3.0",
+  "circuit": "tests/ghz_20.cpp",
+  "qubits": 20,
+  "clbits": 20,
+  "operations": 40,
+  "shots": 1024,
+  "seed": 7,
+  "mode": "final-state",
+  "device": "cpu",
+  "precision": "double",
+  "implicit_measure_all": false,
+  "bit_order": "rightmost character is classical bit 0",
+  "counts": {"00000000000000000000": 512, "11111111111111111111": 512},
+  "probabilities": {"00000000000000000000": 0.5, "11111111111111111111": 0.5},
+  "norm_error": 2.22e-16,
+  "cpu_ms": 144.723,
+  "wall_ms": 150.246
+}

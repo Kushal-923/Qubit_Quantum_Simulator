@@ -1,0 +1,21 @@
+{
+  "backend": "layer3-sim-py",
+  "version": "0.3.0",
+  "circuit": "tests/qft3_angles.cpp",
+  "qubits": 3,
+  "clbits": 3,
+  "operations": 9,
+  "shots": 1024,
+  "seed": 7,
+  "mode": "final-state",
+  "device": "cpu",
+  "precision": "double",
+  "implicit_measure_all": true,
+  "bit_order": "rightmost character is classical bit 0",
+  "counts": {"000": 132, "001": 120, "010": 113, "011": 138, "100": 134, "101": 129, "110": 134, "111": 124},
+  "probabilities": {"000": 0.125, "001": 0.125, "010": 0.125, "011": 0.125, "100": 0.125, "101": 0.125, "110": 0.125, "111": 0.125},
+  "statevector": [[0.353553390593, 0], [-0.25, -0.25], [2.16489014059e-17, 0.353553390593], [0.25, -0.25], [-0.353553390593, 0], [0.25, 0.25], [-2.16489014059e-17, -0.353553390593], [-0.25, 0.25]],
+  "norm_error": 4.44e-16,
+  "cpu_ms": 0.744,
+  "wall_ms": 0.744
+}

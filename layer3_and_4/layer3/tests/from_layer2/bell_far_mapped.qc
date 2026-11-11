@@ -1,0 +1,10 @@
+# Quokka Layer-2 circuit format
+QUBITS 4
+H 0
+SWAP 0 1
+SWAP 1 2
+CX 2 3
+MEASURE 2
+MEASURE 0
+MEASURE 1
+MEASURE 3

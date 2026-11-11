@@ -1,0 +1,9 @@
+qubits 3
+RY 0 2.0943951023931953 # line 10
+H 1                     # line 11
+CNOT 1 2                # line 12
+CNOT 0 1                # line 13
+H 0                     # line 14
+CNOT 1 2                # line 15
+CZ 0 2                  # line 16
+MEASURE 2 0             # line 17

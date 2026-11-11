@@ -1,0 +1,3 @@
+exit code 1
+error [CPP_COMPILE]: the .cpp file does not compile:
+    tests/bad_syntax.cpp:7:12: error: expected ‘;’ before ‘qc’

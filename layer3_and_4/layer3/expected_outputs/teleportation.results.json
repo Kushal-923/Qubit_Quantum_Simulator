@@ -1,0 +1,21 @@
+{
+  "backend": "layer3-sim-py",
+  "version": "0.3.0",
+  "circuit": "tests/teleportation.cpp",
+  "qubits": 3,
+  "clbits": 1,
+  "operations": 8,
+  "shots": 1024,
+  "seed": 7,
+  "mode": "final-state",
+  "device": "cpu",
+  "precision": "double",
+  "implicit_measure_all": false,
+  "bit_order": "rightmost character is classical bit 0",
+  "counts": {"0": 258, "1": 766},
+  "probabilities": {"0": 0.25, "1": 0.75},
+  "statevector": [[0.25, 0], [0.25, 0], [0.25, 0], [0.25, 0], [0.433012701892, 0], [0.433012701892, -5.30287619362e-17], [0.433012701892, 0], [0.433012701892, -5.30287619362e-17]],
+  "norm_error": 3.33e-16,
+  "cpu_ms": 0.536,
+  "wall_ms": 0.535
+}

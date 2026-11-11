@@ -1,0 +1,5 @@
+qubits 2
+RY 0 1.5707963267948966 # line 23
+RX 1 3.1415926535897931 # line 23
+MEASURE 0 0             # line 23
+MEASURE 1 1             # line 23

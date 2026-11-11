@@ -1,0 +1,5 @@
+qubits 1
+H 0                     # line 8
+MEASURE 0 0             # line 9
+X 0                     # line 10
+MEASURE 0 1             # line 11

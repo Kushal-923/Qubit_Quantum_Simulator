@@ -1,0 +1,5 @@
+QUBITS 1
+H 0
+RZ 0 0.3
+H 0
+MEASURE 0

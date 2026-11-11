@@ -1,0 +1,4 @@
+qubits 1
+H 0                     # line 6
+RESET 0                 # line 7
+MEASURE 0 0             # line 8

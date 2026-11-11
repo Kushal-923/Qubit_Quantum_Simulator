@@ -1,0 +1,9 @@
+qubits 4
+H 0                     # line 9
+SWAP 0 1                # line 10
+SWAP 1 2                # line 11
+CNOT 2 3                # line 12
+MEASURE 0 0             # line 13
+MEASURE 1 1             # line 13
+MEASURE 2 2             # line 13
+MEASURE 3 3             # line 13

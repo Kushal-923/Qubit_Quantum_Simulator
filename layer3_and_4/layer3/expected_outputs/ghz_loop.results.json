@@ -1,0 +1,21 @@
+{
+  "backend": "layer3-sim-py",
+  "version": "0.3.0",
+  "circuit": "tests/ghz_loop.cpp",
+  "qubits": 5,
+  "clbits": 5,
+  "operations": 5,
+  "shots": 1024,
+  "seed": 7,
+  "mode": "final-state",
+  "device": "cpu",
+  "precision": "double",
+  "implicit_measure_all": true,
+  "bit_order": "rightmost character is classical bit 0",
+  "counts": {"00000": 512, "11111": 512},
+  "probabilities": {"00000": 0.5, "11111": 0.5},
+  "statevector": [[0.707106781187, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0.707106781187, 0]],
+  "norm_error": 2.22e-16,
+  "cpu_ms": 0.851,
+  "wall_ms": 0.849
+}

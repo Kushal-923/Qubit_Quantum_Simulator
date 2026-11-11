@@ -1,0 +1,2 @@
+exit code 1
+error [CPP_RUN]: the program stopped with an error: routing failed: no path between qubits 0 and 5

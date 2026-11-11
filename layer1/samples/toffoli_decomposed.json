@@ -1,0 +1,103 @@
+{
+  "name": "toffoli_decomposed",
+  "num_qubits": 3,
+  "num_clbits": 0,
+  "operations": [
+    {
+      "name": "h",
+      "qubits": [
+        2
+      ]
+    },
+    {
+      "name": "cx",
+      "qubits": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "tdg",
+      "qubits": [
+        2
+      ]
+    },
+    {
+      "name": "cx",
+      "qubits": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "t",
+      "qubits": [
+        2
+      ]
+    },
+    {
+      "name": "cx",
+      "qubits": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "tdg",
+      "qubits": [
+        2
+      ]
+    },
+    {
+      "name": "cx",
+      "qubits": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "t",
+      "qubits": [
+        1
+      ]
+    },
+    {
+      "name": "t",
+      "qubits": [
+        2
+      ]
+    },
+    {
+      "name": "h",
+      "qubits": [
+        2
+      ]
+    },
+    {
+      "name": "cx",
+      "qubits": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "t",
+      "qubits": [
+        0
+      ]
+    },
+    {
+      "name": "tdg",
+      "qubits": [
+        1
+      ]
+    },
+    {
+      "name": "cx",
+      "qubits": [
+        0,
+        1
+      ]
+    }
+  ]
+}

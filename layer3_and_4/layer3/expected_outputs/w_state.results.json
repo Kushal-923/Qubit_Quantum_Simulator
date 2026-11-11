@@ -1,0 +1,21 @@
+{
+  "backend": "layer3-sim-py",
+  "version": "0.3.0",
+  "circuit": "tests/w_state.cpp",
+  "qubits": 3,
+  "clbits": 3,
+  "operations": 12,
+  "shots": 1024,
+  "seed": 7,
+  "mode": "final-state",
+  "device": "cpu",
+  "precision": "double",
+  "implicit_measure_all": false,
+  "bit_order": "rightmost character is classical bit 0",
+  "counts": {"001": 342, "010": 335, "100": 347},
+  "probabilities": {"001": 0.333333333333, "010": 0.333333333333, "100": 0.333333333333},
+  "statevector": [[0, 0], [0.57735026919, 0], [0.57735026919, 0], [0, 0], [0.57735026919, 0], [0, 0], [0, 0], [0, 0]],
+  "norm_error": 2.22e-16,
+  "cpu_ms": 0.519,
+  "wall_ms": 0.483
+}

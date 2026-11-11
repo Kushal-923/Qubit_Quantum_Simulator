@@ -1,0 +1,47 @@
+qubits 3
+H 0                     # line 6
+H 1                     # line 6
+H 2                     # line 6
+X 1                     # line 16
+H 2                     # line 10
+CCX 0 1 2               # line 11
+H 2                     # line 12
+X 1                     # line 18
+H 0                     # line 6
+H 1                     # line 6
+H 2                     # line 6
+X 0                     # line 23
+X 1                     # line 23
+X 2                     # line 23
+H 2                     # line 10
+CCX 0 1 2               # line 11
+H 2                     # line 12
+X 0                     # line 25
+X 1                     # line 25
+X 2                     # line 25
+H 0                     # line 6
+H 1                     # line 6
+H 2                     # line 6
+X 1                     # line 16
+H 2                     # line 10
+CCX 0 1 2               # line 11
+H 2                     # line 12
+X 1                     # line 18
+H 0                     # line 6
+H 1                     # line 6
+H 2                     # line 6
+X 0                     # line 23
+X 1                     # line 23
+X 2                     # line 23
+H 2                     # line 10
+CCX 0 1 2               # line 11
+H 2                     # line 12
+X 0                     # line 25
+X 1                     # line 25
+X 2                     # line 25
+H 0                     # line 6
+H 1                     # line 6
+H 2                     # line 6
+MEASURE 0 0             # line 36
+MEASURE 1 1             # line 36
+MEASURE 2 2             # line 36

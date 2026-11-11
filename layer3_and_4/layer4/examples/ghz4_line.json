@@ -1,0 +1,39 @@
+{
+ "qubits": 4,
+ "gates": [
+  {
+   "gate": "h",
+   "qubits": [
+    0
+   ],
+   "step": 0
+  },
+  {
+   "gate": "cx",
+   "qubits": [
+    0,
+    1
+   ],
+   "step": 1
+  },
+  {
+   "gate": "cx",
+   "qubits": [
+    0,
+    2
+   ],
+   "step": 2
+  },
+  {
+   "gate": "cx",
+   "qubits": [
+    0,
+    3
+   ],
+   "step": 3
+  }
+ ],
+ "shots": 1024,
+ "chip": "line",
+ "seed": 7
+}

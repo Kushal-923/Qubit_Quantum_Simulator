@@ -1,0 +1,13 @@
+{
+ "qubits": 2,
+ "gates": [
+  {
+   "gate": "cx",
+   "qubits": [
+    1,
+    1
+   ],
+   "step": 0
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "backend": "layer3-sim-py",
+  "version": "0.3.0",
+  "circuit": "tests/grover3_functions.cpp",
+  "qubits": 3,
+  "clbits": 3,
+  "operations": 46,
+  "shots": 1024,
+  "seed": 7,
+  "mode": "final-state",
+  "device": "cpu",
+  "precision": "double",
+  "implicit_measure_all": false,
+  "bit_order": "rightmost character is classical bit 0",
+  "counts": {"000": 9, "001": 12, "010": 10, "011": 6, "100": 6, "101": 960, "110": 5, "111": 16},
+  "probabilities": {"000": 0.0078125, "001": 0.0078125, "010": 0.0078125, "011": 0.0078125, "100": 0.0078125, "101": 0.9453125, "110": 0.0078125, "111": 0.0078125},
+  "statevector": [[-0.0883883476483, 0], [-0.0883883476483, 0], [-0.0883883476483, 0], [-0.0883883476483, 0], [-0.0883883476483, 0], [0.972271824132, 0], [-0.0883883476483, 0], [-0.0883883476483, 0]],
+  "norm_error": 4.33e-15,
+  "cpu_ms": 1.033,
+  "wall_ms": 1.033
+}

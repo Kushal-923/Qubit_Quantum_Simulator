@@ -1,0 +1,84 @@
+{
+ "qubits": 3,
+ "gates": [
+  {
+   "gate": "x",
+   "qubits": [
+    0
+   ],
+   "step": 0
+  },
+  {
+   "gate": "x",
+   "qubits": [
+    2
+   ],
+   "step": 1
+  },
+  {
+   "gate": "h",
+   "qubits": [
+    2
+   ],
+   "step": 2
+  },
+  {
+   "gate": "cp",
+   "qubits": [
+    1,
+    2
+   ],
+   "step": 3,
+   "params": [
+    1.5707963267948966
+   ]
+  },
+  {
+   "gate": "cp",
+   "qubits": [
+    0,
+    2
+   ],
+   "step": 4,
+   "params": [
+    0.7853981633974483
+   ]
+  },
+  {
+   "gate": "h",
+   "qubits": [
+    1
+   ],
+   "step": 5
+  },
+  {
+   "gate": "cp",
+   "qubits": [
+    0,
+    1
+   ],
+   "step": 6,
+   "params": [
+    1.5707963267948966
+   ]
+  },
+  {
+   "gate": "h",
+   "qubits": [
+    0
+   ],
+   "step": 7
+  },
+  {
+   "gate": "swap",
+   "qubits": [
+    0,
+    2
+   ],
+   "step": 8
+  }
+ ],
+ "shots": 1024,
+ "chip": "all",
+ "seed": 7
+}

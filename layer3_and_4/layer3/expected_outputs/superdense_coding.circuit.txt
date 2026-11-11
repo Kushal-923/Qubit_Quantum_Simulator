@@ -1,0 +1,8 @@
+qubits 2
+H 0                     # line 9
+CNOT 0 1                # line 10
+Z 0                     # line 12
+CNOT 0 1                # line 13
+H 0                     # line 14
+MEASURE 0 1             # line 15
+MEASURE 1 0             # line 16

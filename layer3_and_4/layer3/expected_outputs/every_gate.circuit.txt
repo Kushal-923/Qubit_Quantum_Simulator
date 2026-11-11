@@ -1,0 +1,33 @@
+qubits 3
+H 0                     # line 8
+H 1                     # line 8
+H 2                     # line 8
+X 0                     # line 9
+Y 1                     # line 9
+Z 2                     # line 9
+I 0                     # line 9
+S 0                     # line 10
+SDG 1                   # line 10
+T 2                     # line 10
+TDG 0                   # line 10
+SX 1                    # line 10
+SXDG 2                  # line 10
+RX 0 0.40000000000000002  # line 11
+RY 1 1.1000000000000001 # line 11
+RZ 2 -0.69999999999999996  # line 11
+P 0 1.0471975511965976  # line 11
+U 1 0.90000000000000002 0.20000000000000001 -1.3  # line 12
+CNOT 0 1                # line 13
+CY 1 2                  # line 13
+CZ 2 0                  # line 13
+CH 0 2                  # line 13
+SWAP 1 2                # line 13
+CP 0 1 0.5              # line 14
+CRX 1 0 1.2             # line 14
+CRY 2 1 -0.40000000000000002  # line 14
+CRZ 0 2 2               # line 14
+CCX 0 1 2               # line 15
+CSWAP 2 0 1             # line 15
+MEASURE 0 0             # line 16
+MEASURE 1 1             # line 16
+MEASURE 2 2             # line 16

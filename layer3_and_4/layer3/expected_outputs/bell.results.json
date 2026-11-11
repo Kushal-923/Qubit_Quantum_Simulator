@@ -1,0 +1,21 @@
+{
+  "backend": "layer3-sim-py",
+  "version": "0.3.0",
+  "circuit": "tests/bell.cpp",
+  "qubits": 2,
+  "clbits": 2,
+  "operations": 4,
+  "shots": 1024,
+  "seed": 7,
+  "mode": "final-state",
+  "device": "cpu",
+  "precision": "double",
+  "implicit_measure_all": false,
+  "bit_order": "rightmost character is classical bit 0",
+  "counts": {"00": 512, "11": 512},
+  "probabilities": {"00": 0.5, "11": 0.5},
+  "statevector": [[0.707106781187, 0], [0, 0], [0, 0], [0.707106781187, 0]],
+  "norm_error": 2.22e-16,
+  "cpu_ms": 0.443,
+  "wall_ms": 0.444
+}

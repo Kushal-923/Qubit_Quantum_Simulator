@@ -1,0 +1,18 @@
+{
+  "backend": "layer3-sim-py",
+  "version": "0.3.0",
+  "circuit": "tests/reset.cpp",
+  "qubits": 1,
+  "clbits": 1,
+  "operations": 3,
+  "shots": 1024,
+  "seed": 7,
+  "mode": "per-shot",
+  "device": "cpu",
+  "precision": "double",
+  "implicit_measure_all": false,
+  "bit_order": "rightmost character is classical bit 0",
+  "counts": {"0": 1024},
+  "cpu_ms": 54.129,
+  "wall_ms": 54.176
+}

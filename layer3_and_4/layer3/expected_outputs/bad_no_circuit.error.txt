@@ -1,0 +1,2 @@
+exit code 1
+error [CPP_NO_CIRCUIT]: the program ran but built no circuit. Build it with layer3::Circuit from layer3.hpp (see cpp/example_layer2.cpp)

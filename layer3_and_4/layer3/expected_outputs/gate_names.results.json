@@ -1,0 +1,21 @@
+{
+  "backend": "layer3-sim-py",
+  "version": "0.3.0",
+  "circuit": "tests/gate_names.cpp",
+  "qubits": 2,
+  "clbits": 2,
+  "operations": 4,
+  "shots": 1024,
+  "seed": 7,
+  "mode": "final-state",
+  "device": "cpu",
+  "precision": "double",
+  "implicit_measure_all": false,
+  "bit_order": "rightmost character is classical bit 0",
+  "counts": {"10": 524, "11": 500},
+  "probabilities": {"10": 0.5, "11": 0.5},
+  "statevector": [[4.32978028118e-17, 0], [4.32978028118e-17, 0], [0, -0.707106781187], [0, -0.707106781187]],
+  "norm_error": 0,
+  "cpu_ms": 0.386,
+  "wall_ms": 0.386
+}

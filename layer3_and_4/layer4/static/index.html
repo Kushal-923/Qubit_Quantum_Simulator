@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qubit Project</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="logo-img" src="logo.png" alt="" width="44" height="44">
+    <div>
+      <h1>QUBIT&nbsp;PROJECT</h1>
+      <p class="sub">Layer 4 &middot; drag gates to build a circuit, run it through the emulator</p>
+    </div>
+  </div>
+  <nav class="modes" role="tablist" aria-label="Mode">
+    <button role="tab" id="mode-tutorial" class="mode" aria-selected="false">Tutorial</button>
+    <button role="tab" id="mode-build" class="mode" aria-selected="true">Build</button>
+  </nav>
+  <div class="status"><span class="dot" id="status-dot"></span><span id="status-text">connecting&hellip;</span></div>
+</header>
+
+<main class="layout">
+  <!-- left: tools -->
+  <aside class="side">
+    <section class="panel" id="tutorial-panel" hidden>
+      <h2>Tutorial</h2>
+      <div id="tutorial-card"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Qubits</h2>
+      <div class="stepper">
+        <button id="q-minus" aria-label="Fewer qubits">&minus;</button>
+        <output id="q-count">2</output>
+        <button id="q-plus" aria-label="More qubits">+</button>
+      </div>
+      <p class="hint" id="q-hint">1 to 28 qubits. Add or remove qubits at any time.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Gates <span class="small">drag onto the circuit &middot; hover to learn</span></h2>
+      <div id="palette"></div>
+      <button class="link" id="more-gates" aria-expanded="false">More gates &#9662;</button>
+      <div id="palette-more" hidden></div>
+    </section>
+
+  </aside>
+
+  <!-- right: circuit and results -->
+  <section class="work">
+    <div class="panel circuit-panel">
+      <div class="toolbar">
+        <div class="placing" id="placing" aria-live="polite">Drag a gate from the left onto a qubit line.</div>
+        <div class="tools">
+          <button class="ghost" id="new-circuit" title="Start a new circuit">New</button>
+          <button class="ghost" id="undo" title="Undo (Ctrl+Z)">&#8630; Undo</button>
+          <button class="ghost" id="clear">Clear</button>
+          <label class="shots">Shots
+            <select id="shots">
+              <option value="100">100</option>
+              <option value="1024" selected>1,024</option>
+              <option value="4096">4,096</option>
+              <option value="10000">10,000</option>
+            </select>
+          </label>
+          <label class="shots">Chip
+            <select id="chip">
+              <option value="all" selected>All connected</option>
+              <option value="line">Line</option>
+              <option value="star">Star</option>
+            </select>
+          </label>
+          <button class="run" id="run">&#9654; Run</button>
+        </div>
+      </div>
+      <div class="editor" id="editor" hidden></div>
+      <div class="story" id="story" hidden></div>
+      <div class="circuit-scroll" id="circuit-scroll">
+        <svg id="circuit" role="img" aria-label="Quantum circuit"></svg>
+      </div>
+      <p class="hint small" id="circuit-hint">Empty circuit: drag a gate from the left.</p>
+    </div>
+
+    <div class="panel results-panel" id="results-panel">
+      <div class="results-empty" id="results-empty">
+        <div class="pulse"></div>
+        <p>Results appear here after you press <b>Run</b>.</p>
+      </div>
+      <div class="running" id="running" hidden>
+        <div class="spinner"></div>
+        <p id="running-text">Running&hellip;</p>
+      </div>
+      <div class="error" id="error" hidden></div>
+      <div id="results" hidden>
+        <div class="stale" id="stale" hidden>The circuit has changed since these results. Press <b>&#9654; Run</b> to update them.</div>
+        <div class="explain" id="explain"></div>
+        <div class="chips" id="run-chips"></div>
+        <nav class="tabs" role="tablist" id="tabs">
+          <button role="tab" data-tab="histogram" aria-selected="true">Results</button>
+          <button role="tab" data-tab="table">Probabilities</button>
+          <button role="tab" data-tab="bloch">Bloch spheres</button>
+          <button role="tab" data-tab="state">State vector</button>
+          <button role="tab" data-tab="steps">Step by step</button>
+          <button role="tab" data-tab="pipeline">Through the layers</button>
+        </nav>
+        <div class="tab" id="tab-histogram"></div>
+        <div class="tab" id="tab-table" hidden></div>
+        <div class="tab" id="tab-bloch" hidden></div>
+        <div class="tab" id="tab-state" hidden></div>
+        <div class="tab" id="tab-steps" hidden></div>
+        <div class="tab" id="tab-pipeline" hidden></div>
+        <ul class="notes" id="notes"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+<div class="start" id="start" hidden>
+  <div class="start-card" role="dialog" aria-labelledby="start-title">
+    <img class="logo-img big" src="logo.png" alt="" width="72" height="72">
+    <h2 id="start-title">New circuit</h2>
+    <p>How many qubits do you want to start with? You can add or remove qubits later.</p>
+    <div class="start-row">
+      <input id="start-n" type="number" min="1" max="28" value="2" aria-label="Number of qubits">
+      <button class="run" id="start-go">Start building</button>
+    </div>
+    <div class="start-links">
+      <button class="link" id="start-tutorial">new here? follow the tutorial</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

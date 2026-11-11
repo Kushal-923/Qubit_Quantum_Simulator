@@ -1,0 +1,10 @@
+qubits 3
+X 0                     # line 9
+X 2                     # line 10
+H 2                     # line 12
+CP 1 2 1.5707963267948966  # line 14
+CP 0 2 0.78539816339744828  # line 14
+H 1                     # line 12
+CP 0 1 1.5707963267948966  # line 14
+H 0                     # line 12
+SWAP 0 2                # line 16

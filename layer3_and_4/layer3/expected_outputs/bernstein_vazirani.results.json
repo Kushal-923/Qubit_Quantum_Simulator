@@ -1,0 +1,21 @@
+{
+  "backend": "layer3-sim-py",
+  "version": "0.3.0",
+  "circuit": "tests/bernstein_vazirani.cpp",
+  "qubits": 5,
+  "clbits": 4,
+  "operations": 17,
+  "shots": 1024,
+  "seed": 7,
+  "mode": "final-state",
+  "device": "cpu",
+  "precision": "double",
+  "implicit_measure_all": false,
+  "bit_order": "rightmost character is classical bit 0",
+  "counts": {"1011": 1024},
+  "probabilities": {"1011": 1},
+  "statevector": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0.707106781187, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [-0.707106781187, 0], [0, 0], [0, 0], [0, 0], [0, 0]],
+  "norm_error": 1.44e-15,
+  "cpu_ms": 0.775,
+  "wall_ms": 0.776
+}

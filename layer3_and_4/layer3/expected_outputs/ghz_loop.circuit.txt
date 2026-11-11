@@ -1,0 +1,6 @@
+qubits 5
+H 0                     # line 9
+CNOT 0 1                # line 11
+CNOT 1 2                # line 11
+CNOT 2 3                # line 11
+CNOT 3 4                # line 11

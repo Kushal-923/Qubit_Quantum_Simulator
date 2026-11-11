@@ -1,0 +1,17 @@
+{
+  "name": "qft3",
+  "num_qubits": 3,
+  "num_clbits": 3,
+  "operations": [
+    {"name": "h", "qubits": [0]},
+    {"name": "cp", "qubits": [1, 0], "params": [1.5707963267948966]},
+    {"name": "cp", "qubits": [2, 0], "params": [0.7853981633974483]},
+    {"name": "h", "qubits": [1]},
+    {"name": "cp", "qubits": [2, 1], "params": [1.5707963267948966]},
+    {"name": "h", "qubits": [2]},
+    {"name": "swap", "qubits": [0, 2]},
+    {"name": "measure", "qubits": [0], "clbits": [0]},
+    {"name": "measure", "qubits": [1], "clbits": [1]},
+    {"name": "measure", "qubits": [2], "clbits": [2]}
+  ]
+}

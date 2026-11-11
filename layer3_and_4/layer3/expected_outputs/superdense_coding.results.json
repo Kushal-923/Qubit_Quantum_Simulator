@@ -1,0 +1,21 @@
+{
+  "backend": "layer3-sim-py",
+  "version": "0.3.0",
+  "circuit": "tests/superdense_coding.cpp",
+  "qubits": 2,
+  "clbits": 2,
+  "operations": 7,
+  "shots": 1024,
+  "seed": 7,
+  "mode": "final-state",
+  "device": "cpu",
+  "precision": "double",
+  "implicit_measure_all": false,
+  "bit_order": "rightmost character is classical bit 0",
+  "counts": {"10": 1024},
+  "probabilities": {"10": 1},
+  "statevector": [[0, 6.12323399574e-17], [1, -6.12323399574e-17], [0, 0], [0, 0]],
+  "norm_error": 4.44e-16,
+  "cpu_ms": 0.689,
+  "wall_ms": 0.689
+}

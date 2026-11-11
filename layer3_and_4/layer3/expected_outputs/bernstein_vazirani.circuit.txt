@@ -1,0 +1,18 @@
+qubits 5
+X 4                     # line 9
+H 0                     # line 10
+H 1                     # line 10
+H 2                     # line 10
+H 3                     # line 10
+H 4                     # line 10
+CNOT 0 4                # line 12
+CNOT 1 4                # line 12
+CNOT 3 4                # line 12
+H 0                     # line 13
+H 1                     # line 13
+H 2                     # line 13
+H 3                     # line 13
+MEASURE 0 0             # line 14
+MEASURE 1 1             # line 14
+MEASURE 2 2             # line 14
+MEASURE 3 3             # line 14

@@ -1,0 +1,21 @@
+{
+  "backend": "layer3-sim-py",
+  "version": "0.3.0",
+  "circuit": "tests/half_adder.cpp",
+  "qubits": 4,
+  "clbits": 4,
+  "operations": 9,
+  "shots": 1024,
+  "seed": 7,
+  "mode": "final-state",
+  "device": "cpu",
+  "precision": "double",
+  "implicit_measure_all": false,
+  "bit_order": "rightmost character is classical bit 0",
+  "counts": {"0000": 258, "0101": 252, "0110": 248, "1011": 266},
+  "probabilities": {"0000": 0.25, "0101": 0.25, "0110": 0.25, "1011": 0.25},
+  "statevector": [[0.5, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0.5, 0], [0.5, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0.5, 0], [0, 0], [0, 0], [0, 0], [0, 0]],
+  "norm_error": 4.44e-16,
+  "cpu_ms": 0.526,
+  "wall_ms": 0.525
+}

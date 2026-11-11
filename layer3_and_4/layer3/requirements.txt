@@ -1,0 +1,6 @@
+numpy>=1.17
+# optional, for the GPU on a Jetson (pick the one matching the CUDA version, see nvcc --version):
+# cupy-cuda12x    (JetPack 6, CUDA 12)
+# cupy-cuda11x    (JetPack 5, CUDA 11.x)
+# optional, only for crosscheck.py:
+# qiskit>=1.0
