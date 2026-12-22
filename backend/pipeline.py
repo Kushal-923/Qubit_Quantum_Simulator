@@ -120,6 +120,16 @@ def layer1_cpp(n, gates, title):
     return "\n".join(lines) + "\n"
 
 
+def layer1_fast_spec(n, gates):
+    """Flat gate specification for precompiled quokka_fast (avoids per-request g++ compile)."""
+    lines = [f"qubits {n}"]
+    for name, qubits, params in gates:
+        args = [str(q) for q in qubits] + [repr(a) for a in params]
+        lines.append(" ".join([GATES[name][0], *args]))
+    lines.append("measure_all")
+    return "\n".join(lines) + "\n"
+
+
 def logical_listing(n, gates):
     """The circuit in Layer 3's text form, for the pictures (Bloch spheres, state, steps)."""
     out = [f"qubits {n}"]
@@ -201,7 +211,7 @@ def layer1_messages(output):
 class Pipeline:
     def __init__(self, simulator, layer1=None, layer2=None, handoff_dir=None, build_dir=None):
         self.sim = simulator
-        self.layer1 = self.layer2 = None
+        self.layer1 = self.layer1_fast = self.layer2 = None
         self.handoff = "txt"
         self.tools = {}
         if handoff_dir and os.path.isfile(os.path.join(handoff_dir, "VERSION")):
@@ -221,12 +231,18 @@ class Pipeline:
 
     def _layer1(self, folder):
         exe = os.path.join(folder, "quokka")
-        if not os.path.isfile(exe):
+        fast_src = os.path.join(folder, "quokka_fast.cpp")
+        fast_exe = os.path.join(folder, "quokka_fast")
+        need_build = (not os.path.isfile(exe)) or (os.path.isfile(fast_src) and not os.path.isfile(fast_exe))
+        if need_build:
             if not os.path.isfile(os.path.join(folder, "Makefile")):
-                raise SystemExit(f"--layer1 {folder}: no ./quokka and no Makefile to build it")
-            r = subprocess.run(["make", "-C", folder], capture_output=True, text=True)
-            if r.returncode or not os.path.isfile(exe):
-                raise SystemExit(f"building Layer 1 failed:\n{r.stdout[-800:]}{r.stderr[-800:]}")
+                if not os.path.isfile(exe):
+                    raise SystemExit(f"--layer1 {folder}: no ./quokka and no Makefile to build it")
+            else:
+                r = subprocess.run(["make", "-C", folder], capture_output=True, text=True)
+                if r.returncode or not os.path.isfile(exe):
+                    raise SystemExit(f"building Layer 1 failed:\n{r.stdout[-800:]}{r.stderr[-800:]}")
+        self.layer1_fast = fast_exe if os.path.isfile(fast_exe) else None
         return exe
 
     def _build_layer2(self, handoff_dir):
@@ -280,13 +296,19 @@ class Pipeline:
                 return result, stages
 
             # ---- Layer 1: validate and decompose
-            src = os.path.join(tmp, "circuit.cpp")
             cpp = layer1_cpp(n, gates, title)
-            with open(src, "w") as f:
-                f.write(cpp)
+            use_fast = self.layer1_fast and os.environ.get("QUBIT_LAYER1_MODE") != "cpp"
             t0 = time.perf_counter()
-            r = subprocess.run([self.layer1, src, "--qasm", "--quiet", "--no-color", "--no-decomposed-file"],
-                               cwd=tmp, capture_output=True, text=True, timeout=300)
+            if use_fast:
+                spec = layer1_fast_spec(n, gates)
+                r = subprocess.run([self.layer1_fast, "--qasm", "--quiet", "--no-color", "--no-decomposed-file"],
+                                   input=spec, cwd=tmp, capture_output=True, text=True, timeout=300)
+            else:
+                src = os.path.join(tmp, "circuit.cpp")
+                with open(src, "w") as f:
+                    f.write(cpp)
+                r = subprocess.run([self.layer1, src, "--qasm", "--quiet", "--no-color", "--no-decomposed-file"],
+                                   cwd=tmp, capture_output=True, text=True, timeout=300)
             ms1 = round(1000 * (time.perf_counter() - t0))
             msgs = layer1_messages(r.stdout + r.stderr)
             if r.returncode != 0:
