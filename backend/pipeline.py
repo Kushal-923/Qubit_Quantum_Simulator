@@ -63,14 +63,15 @@ class StageError(Exception):
 
 
 # ------------------------------------------------------------------ the JSON
-def check_json(data):
+def check_json(data, max_qubits=None):
     """Validate the page's JSON. Returns (n, gates, shots, seed, chip); gates = [(gate, qubits, params)]
     in run order (by step, then by position in the list)."""
     if not isinstance(data, dict):
         raise BadRequest("the request must be a JSON object")
+    q_limit = MAX_QUBITS if max_qubits is None else max_qubits
     n = data.get("qubits")
-    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= MAX_QUBITS:
-        raise BadRequest(f"qubits must be a whole number from 1 to {MAX_QUBITS}")
+    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= q_limit:
+        raise BadRequest(f"qubits must be a whole number from 1 to {q_limit}")
     gates = data.get("gates", [])
     if not isinstance(gates, list) or len(gates) > MAX_GATES:
         raise BadRequest(f"gates must be a list of at most {MAX_GATES} gates")

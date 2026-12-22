@@ -43,10 +43,55 @@ import pipeline  # noqa: E402
 from pipeline import BadRequest, StageError  # noqa: E402
 
 STATIC = os.path.normpath(os.path.join(REPO_ROOT, "frontend"))
-STATE_LIMIT = 10      # the state vector and the step-by-step playback are sent up to this many qubits
-BLOCH_LIMIT = 16      # Bloch spheres are worked out up to this many qubits
+PROFILES = {
+    "default": {
+        "max_qubits": pipeline.MAX_QUBITS,
+        "state_limit": 10,
+        "bloch_limit": 16,
+        "host": "127.0.0.1",
+        "no_browser": False,
+        "device": "auto",
+        "precision": "auto",
+        "max_queue": 0,          # 0 = unlimited waiting threads (serialized by RUN_LOCK)
+    },
+    "jetson-nano-4gb": {
+        "max_qubits": 24,        # conservative cap for 4 GB unified RAM (2^24 * 16B = 256 MiB, ~563 MiB peak)
+        "state_limit": 8,        # 256 amplitudes for UI playback
+        "bloch_limit": 14,       # 256 KiB statevector for Bloch calculation
+        "host": "0.0.0.0",       # LAN/Wi-Fi accessible out of the box
+        "no_browser": True,      # headless appliance mode
+        "device": "auto",        # uses CuPy GPU if available, cleanly falls back to CPU
+        "precision": "auto",     # double when it fits, single otherwise
+        "max_queue": 4,          # cap queued requests to prevent OOM under concurrent load
+    },
+}
+ACTIVE_PROFILE = "default"
+MAX_QUBITS = PROFILES["default"]["max_qubits"]
+STATE_LIMIT = PROFILES["default"]["state_limit"]      # the state vector and the step-by-step playback are sent up to this many qubits
+BLOCH_LIMIT = PROFILES["default"]["bloch_limit"]      # Bloch spheres are worked out up to this many qubits
+MAX_QUEUE = PROFILES["default"]["max_queue"]
 RUN_LOCK = threading.Lock()   # one run at a time: the simulator uses module-level settings
+_STATS_LOCK = threading.Lock()
+_QUEUE_WAITING = 0
+_IS_RUNNING = False
+_TOTAL_RUNS = 0
+_LAST_RUN_MS = None
+_STARTED_AT = time.monotonic()
 PIPE = None                   # the Pipeline, set up in main() (or by tests)
+
+
+def apply_profile(name="default", max_qubits=None, max_queue=None):
+    """Apply a named runtime profile (e.g. 'default' or 'jetson-nano-4gb') with optional overrides."""
+    global ACTIVE_PROFILE, MAX_QUBITS, STATE_LIMIT, BLOCH_LIMIT, MAX_QUEUE
+    if name not in PROFILES:
+        raise ValueError(f"unknown profile '{name}' (known: {', '.join(PROFILES)})")
+    cfg = PROFILES[name]
+    ACTIVE_PROFILE = name
+    MAX_QUBITS = cfg["max_qubits"] if max_qubits is None else max_qubits
+    STATE_LIMIT = cfg["state_limit"]
+    BLOCH_LIMIT = cfg["bloch_limit"]
+    MAX_QUEUE = cfg["max_queue"] if max_queue is None else max_queue
+    return cfg
 
 
 # ------------------------------------------------------------------ what the pictures need
@@ -77,20 +122,43 @@ def label(name, qubits, angles):
 
 def simulate(data):
     """Run one circuit from the page through the layers and return everything the page shows."""
-    n, gates, shots, seed, chip = pipeline.check_json(data)
+    global _QUEUE_WAITING, _IS_RUNNING, _TOTAL_RUNS, _LAST_RUN_MS
+    n, gates, shots, seed, chip = pipeline.check_json(data, max_qubits=MAX_QUBITS)
     if not gates:
         raise BadRequest("add at least one gate first")
     title = str(data.get("title") or "circuit built in Qubit Project")[:80]
     notes = []
+    with _STATS_LOCK:
+        if MAX_QUEUE > 0 and _QUEUE_WAITING >= MAX_QUEUE:
+            return {"ok": False, "label": "BUSY", "stage": "Layer 4",
+                    "error": f"Server is busy ({_QUEUE_WAITING} circuit(s) queued). Please retry shortly.",
+                    "detail": f"profile={ACTIVE_PROFILE}, max_queue={MAX_QUEUE}"}
+        _QUEUE_WAITING += 1
+    dequeued = False
     t0 = time.perf_counter()
-    with RUN_LOCK:
-        try:
-            result, stages = PIPE.run(n, gates, shots, seed, chip, title)
-        except StageError as e:
-            return {"ok": False, "label": e.label, "stage": e.stage, "error": e.message, "detail": e.detail}
-        except simulator.CircuitError as e:
-            return {"ok": False, "label": e.label, "stage": "Layer 3", "error": e.message, "detail": ""}
+    try:
+        with RUN_LOCK:
+            with _STATS_LOCK:
+                _QUEUE_WAITING -= 1
+                dequeued = True
+                _IS_RUNNING = True
+            try:
+                result, stages = PIPE.run(n, gates, shots, seed, chip, title)
+            except StageError as e:
+                return {"ok": False, "label": e.label, "stage": e.stage, "error": e.message, "detail": e.detail}
+            except simulator.CircuitError as e:
+                return {"ok": False, "label": e.label, "stage": "Layer 3", "error": e.message, "detail": ""}
+            finally:
+                with _STATS_LOCK:
+                    _IS_RUNNING = False
+    finally:
+        if not dequeued:
+            with _STATS_LOCK:
+                _QUEUE_WAITING = max(0, _QUEUE_WAITING - 1)
     total_ms = round(1000 * (time.perf_counter() - t0))
+    with _STATS_LOCK:
+        _TOTAL_RUNS += 1
+        _LAST_RUN_MS = total_ms
 
     nc = result["clbits"]
     counts = {format(k, f"0{nc}b"): v for k, v in sorted(result["counts"].items())}
@@ -154,11 +222,34 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/":
             path = "/index.html"
         if path == "/api/info":
-            info = {"max_qubits": pipeline.MAX_QUBITS, "device": simulator.DEVICE,
+            info = {"max_qubits": MAX_QUBITS, "device": simulator.DEVICE, "profile": ACTIVE_PROFILE,
                     "connected": PIPE.connected, "handoff": PIPE.handoff, "gates": list(pipeline.GATES),
                     "machine_max_qubits": simulator.max_qubits(bytes_per_amp=8),
                     "compiler": simulator.find_compiler(), "state_limit": STATE_LIMIT, "bloch_limit": BLOCH_LIMIT}
             return self.send(200, json.dumps(info), "application/json")
+        if path == "/api/health":
+            with _STATS_LOCK:
+                busy, waiting, total_runs, last_ms = _IS_RUNNING, _QUEUE_WAITING, _TOTAL_RUNS, _LAST_RUN_MS
+            health = {
+                "status": "ok",
+                "profile": ACTIVE_PROFILE,
+                "uptime_s": round(time.monotonic() - _STARTED_AT, 1),
+                "device": simulator.DEVICE,
+                "precision": simulator.PRECISION_REQUEST,
+                "connected": PIPE.connected if PIPE is not None else False,
+                "handoff": PIPE.handoff if PIPE is not None else "txt",
+                "max_qubits": MAX_QUBITS,
+                "machine_max_qubits_double": simulator.max_qubits(bytes_per_amp=16),
+                "machine_max_qubits_single": simulator.max_qubits(bytes_per_amp=8),
+                "available_memory_bytes": simulator.available_memory(),
+                "gpu_memory_bytes": simulator.gpu_memory(),
+                "busy": busy,
+                "queue_waiting": waiting,
+                "queue_limit": MAX_QUEUE,
+                "total_runs": total_runs,
+                "last_run_ms": last_ms,
+            }
+            return self.send(200, json.dumps(health), "application/json")
         name = os.path.normpath(path.lstrip("/"))
         full = os.path.join(STATIC, name)
         if name.startswith("..") or not os.path.isfile(full):
@@ -188,37 +279,53 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    default_profile = os.environ.get("QUBIT_PROFILE", "default")
+    if default_profile not in PROFILES:
+        default_profile = "default"
     p = argparse.ArgumentParser(description="Qubit Project: the Layer 4 user interface")
-    p.add_argument("--host", default="127.0.0.1", help="0.0.0.0 lets other machines on the network connect")
+    p.add_argument("--profile", default=default_profile, choices=tuple(PROFILES),
+                   help="hardware preset: 'default' (desktop/WSL) or 'jetson-nano-4gb' (4 GB RAM caps, 0.0.0.0, queue limit)")
+    p.add_argument("--host", default=None, help="0.0.0.0 lets other machines on the network connect")
     p.add_argument("--port", type=int, default=8000)
-    p.add_argument("--device", default="auto", choices=("auto", "cpu", "gpu"),
+    p.add_argument("--device", default=None, choices=("auto", "cpu", "gpu"),
                    help="where Layer 3 simulates: auto uses the GPU when CuPy works")
-    p.add_argument("--no-browser", action="store_true", help="don't open a browser tab")
+    p.add_argument("--precision", default=None, choices=("auto", "double", "single"),
+                   help="simulation precision: auto (double if it fits, else single), double, or single")
+    p.add_argument("--max-qubits", type=int, default=None, help="override maximum allowed qubits")
+    p.add_argument("--max-queue", type=int, default=None, help="max queued /api/run requests (0 = unlimited)")
+    p.add_argument("--no-browser", action="store_true", default=None, help="don't open a browser tab")
     p.add_argument("--layer1", metavar="DIR", default=LAYER1_DIR,
                    help="Layer 1's folder (quokka_validator, with ./quokka or its Makefile); default layer1/cpp_dsl")
     p.add_argument("--layer2", metavar="DIR", default=LAYER2_DIR,
                    help="Layer 2's folder (opti.cpp, mapping.cpp); default layer2/reference")
     p.add_argument("--layer3-only", action="store_true", help="skip Layers 1 and 2: the page talks to Layer 3 directly")
     args = p.parse_args()
+    cfg = apply_profile(args.profile, max_qubits=args.max_qubits, max_queue=args.max_queue)
+    host = cfg["host"] if args.host is None else args.host
+    device = cfg["device"] if args.device is None else args.device
+    precision = cfg["precision"] if args.precision is None else args.precision
+    no_browser = cfg["no_browser"] if args.no_browser is None else args.no_browser
     if args.layer3_only:
         args.layer1 = args.layer2 = None
     global PIPE
     PIPE = pipeline.Pipeline(simulator, args.layer1, args.layer2, HANDOFF)
     try:
-        simulator.use_backend(args.device)
+        simulator.use_backend(device, precision)
     except simulator.CircuitError as e:
         sys.exit(str(e))
     if PIPE.connected and simulator.find_compiler() is None:
         sys.exit("The pipeline needs a C++ compiler (g++ or clang++) for Layers 1 and 2; none was found.")
-    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    server = ThreadingHTTPServer((host, args.port), Handler)
     url = f"http://localhost:{args.port}"
     print(f"Qubit Project is running: open {url}")
-    if args.host == "0.0.0.0":
+    if host == "0.0.0.0":
         print(f"Other machines on this network: http://<this machine's IP address>:{args.port}")
+    print(f"Profile: {ACTIVE_PROFILE} (max_qubits={MAX_QUBITS}, state_limit={STATE_LIMIT}, "
+          f"bloch_limit={BLOCH_LIMIT}, max_queue={MAX_QUEUE or 'unlimited'})")
     print("Pipeline: " + (f"Layer 1 -> Layer 2 -> Layer 3 ({PIPE.handoff} hand-off)" if PIPE.connected
                           else "Layer 3 only (--layer3-only)"))
-    print(f"Layer 3 simulates on: {simulator.DEVICE}.  Press Ctrl+C to stop.")
-    if not args.no_browser:
+    print(f"Layer 3 simulates on: {simulator.DEVICE} (precision: {simulator.PRECISION_REQUEST}).  Press Ctrl+C to stop.")
+    if not no_browser:
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     try:
         server.serve_forever()

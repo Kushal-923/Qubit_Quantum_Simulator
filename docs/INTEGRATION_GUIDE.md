@@ -33,7 +33,7 @@ Layer 4 (output)   histogram, probabilities, Bloch spheres, state, and what each
 Linux, WSL or the Jetson. You need Python 3 with NumPy and g++ (C++20, so g++ 10 or newer).
 
 ```
-sudo apt install -y g++ make python3-pip      # if they are missing
+sudo apt install -y g++ make python3-pip nlohmann-json3-dev nodejs   # if they are missing
 pip install numpy
 ```
 

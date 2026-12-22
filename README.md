@@ -28,6 +28,17 @@ Qubit operates as an integrated execution pipeline:
 - **Memory:** 4GB Unified Shared Memory
 - **Execution Target:** Local, self-contained quantum circuit execution and measurement
 
+## Quick Setup (Ubuntu / WSL / Jetson)
+
+```bash
+sudo apt install -y git build-essential python3 python3-venv python3-pip nlohmann-json3-dev nodejs
+python3 -m venv .venv && source .venv/bin/activate
+pip install numpy
+./tests/run_all_tests.sh
+```
+
+For Jetson Nano 4GB deployment (`--profile jetson-nano-4gb`, `/api/health`, `systemd`, and JetPack constraints), see [docs/JETSON_NANO_4GB.md](docs/JETSON_NANO_4GB.md) and [tools/jetson_setup.sh](tools/jetson_setup.sh).
+
 ## Development & Branching Strategy
 
 The repository follows a strict multi-branch lifecycle:
