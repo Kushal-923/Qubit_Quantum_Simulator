@@ -1,0 +1,24 @@
+# Runs Layer 2's tests on every push and pull request.
+#
+# To use it: copy this file to .github/workflows/layer2.yml in the team repository and set
+# working-directory below to wherever qmu_layer2 lives. Then add a branch protection rule
+# (or ruleset) on main that requires the "layer2-tests" check, so nothing can be merged
+# until these tests pass.
+name: layer2-tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: layer2/qmu
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run every test
+        run: make test
+      - name: The same tests under AddressSanitizer + UBSan
+        run: make asan
